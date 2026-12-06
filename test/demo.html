@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Mode Typing — Interactive Test Playground</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #131314;
+      --surface: #1e1f20;
+      --surface-2: #282a2c;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #e3e3e3;
+      --muted: #9aa0a6;
+      --accent: #8ab4f8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px 80px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Google Sans", "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    .page {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .toolbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+    .toolbar select,
+    .toolbar input[type="range"] {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: rgba(138, 180, 248, 0.16);
+      color: var(--accent);
+    }
+    /* Simulated Gemini prompt fieldset */
+    fieldset.input-area-fieldset {
+      border: 1px solid rgba(138, 180, 248, 0.35);
+      border-radius: 26px;
+      padding: 14px 20px;
+      margin: 0;
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .ql-editor {
+      min-height: 64px;
+      outline: none;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .ql-editor p {
+      margin: 0 0 4px;
+    }
+    .native-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    textarea,
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+    textarea:focus,
+    input:focus {
+      border-color: var(--accent);
+    }
+    .telemetry {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: #a5f3fc;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Power Mode Typing — 本地仿真测试场</h1>
+      <p>模拟 Google Gemini 输入框（<code>fieldset.input-area-fieldset</code>）与原生表单，支持直接测试英文、中文拼音输入法、日文/韩文及密码框排除。</p>
+    </header>
+
+    <div class="toolbar">
+      <label>
+        配色主题
+        <select id="demo-theme">
+          <option value="haruki" selected>Haruki</option>
+          <option value="rainbow">彩虹</option>
+        </select>
+      </label>
+      <label>
+        音效
+        <select id="demo-sound">
+          <option value="off" selected>关闭</option>
+          <option value="mechanical">机械轴</option>
+          <option value="spark">电光音效</option>
+          <option value="typewriter">打字机</option>
+        </select>
+      </label>
+      <label>
+        震动强度
+        <input type="range" id="demo-shake" min="1" max="12" value="3" />
+      </label>
+      <label>
+        结束喷发
+        <select id="demo-eruption">
+          <option value="volcano" selected>🌋 火山喷发</option>
+          <option value="off">关闭</option>
+        </select>
+      </label>
+      <label>
+        按键喷发
+        <select id="demo-eruption-trigger">
+          <option value="enter" selected>Enter 喷发 (默认)</option>
+          <option value="mod_enter">Ctrl/Cmd + Enter 喷发</option>
+          <option value="none">键盘不触发 (仅超时)</option>
+        </select>
+      </label>
+      <label>
+        连击等待
+        <select id="demo-timeout">
+          <option value="3000" selected>3.0s (默认)</option>
+          <option value="1500">1.5s (快速测试)</option>
+        </select>
+      </label>
+      <label>
+        输入法模式
+        <select id="demo-ime">
+          <option value="all" selected>全语言实时触发</option>
+          <option value="commit">仅上屏触发</option>
+        </select>
+      </label>
+    </div>
+
+    <div>
+      <div class="section-title">
+        1. Google Gemini 仿真输入框
+        <span class="tag">fieldset.input-area-fieldset + contenteditable</span>
+      </div>
+      <fieldset _ngcontent-ng-c3333766248="" role="none" class="input-area-fieldset" id="gemini-fieldset">
+        <div
+          id="gemini-editor"
+          class="ql-editor"
+          contenteditable="true"
+          role="textbox"
+          aria-label="Enter a prompt here"
+        ><p>在这里输入英文或中文试试 Power Mode！</p></div>
+      </fieldset>
+    </div>
+
+    <div>
+      <div class="section-title">2. 原生多行 <code>&lt;textarea&gt;</code>（Mirror Div 光标测算）</div>
+      <textarea id="demo-textarea" placeholder="在 textarea 中打字测试多行换行与光标追踪..."></textarea>
+    </div>
+
+    <div class="native-grid">
+      <div>
+        <div class="section-title">3. 原生单行 <code>&lt;input type="text"&gt;</code></div>
+        <input id="demo-input" type="text" placeholder="单行文本输入框..." />
+      </div>
+      <div>
+        <div class="section-title">4. 密码框 <code>&lt;input type="password"&gt;</code>（应自动忽略）</div>
+        <input id="demo-password" type="password" placeholder="密码框不触发特效" />
+      </div>
+    </div>
+
+    <div class="telemetry" id="demo-telemetry">状态：等待输入...</div>
+  </div>
+
+  <!-- Load exact same extension scripts directly for standalone local testing -->
+  <script src="../src/shared/defaults.js"></script>
+  <script src="../src/content/caret.js"></script>
+  <script src="../src/content/particles.js"></script>
+  <script src="../src/content/shake.js"></script>
+  <script src="../src/content/combo.js"></script>
+  <script src="../src/content/sound.js"></script>
+  <script src="../src/content/content.js"></script>
+  <script>
+    (function () {
+      const ctrl = window.__PowerModeExt && window.__PowerModeExt.controller;
+      const themeEl = document.getElementById('demo-theme');
+      const soundEl = document.getElementById('demo-sound');
+      const shakeEl = document.getElementById('demo-shake');
+      const eruptionEl = document.getElementById('demo-eruption');
+      const triggerEl = document.getElementById('demo-eruption-trigger');
+      const timeoutEl = document.getElementById('demo-timeout');
+      const imeEl = document.getElementById('demo-ime');
+      const telemetryEl = document.getElementById('demo-telemetry');
+
+      function applyDemoControls() {
+        if (!ctrl) return;
+        ctrl.updateSettings(
+          Object.assign(ctrl.getSettings(), {
+            particleTheme: themeEl.value,
+            soundMode: soundEl.value,
+            shakeIntensity: Number(shakeEl.value),
+            eruptionStyle: eruptionEl.value,
+            eruptionTrigger: triggerEl.value,
+            comboTimeoutMs: Number(timeoutEl.value),
+            imeMode: imeEl.value,
+          })
+        );
+      }
+
+      themeEl.addEventListener('change', applyDemoControls);
+      soundEl.addEventListener('change', applyDemoControls);
+      shakeEl.addEventListener('input', applyDemoControls);
+      eruptionEl.addEventListener('change', applyDemoControls);
+      triggerEl.addEventListener('change', applyDemoControls);
+      timeoutEl.addEventListener('change', applyDemoControls);
+      imeEl.addEventListener('change', applyDemoControls);
+
+      function renderTelemetry() {
+        if (!ctrl) return;
+        const st = ctrl.getComboState();
+        const cfg = ctrl.getSettings();
+        telemetryEl.textContent =
+          `阶段: ${st.phase} | Combo: ${st.combo} | APS: ${st.aps.toFixed(1)}/s [${st.apsTier || 'calm'}] | 上次粒子数: ${st.lastBurstCount} | 最高记录: ${st.maxCombo} | 喷发: ${cfg.eruptionStyle} (${cfg.eruptionTrigger})`;
+      }
+
+      document.addEventListener('input', renderTelemetry, true);
+      window.setInterval(renderTelemetry, 120);
+    })();
+  </script>
+</body>
+</html>

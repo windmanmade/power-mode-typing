@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Mode Typing</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="Power Mode" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-title">
+            Power Mode
+            <span class="badge-ver">v1.0</span>
+          </div>
+          <div class="brand-sub">Atom 风格打字特效 · 全语言支持</div>
+        </div>
+      </div>
+      <label class="switch" title="全局开关">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="site-card" id="site-card">
+      <div class="site-info">
+        <div class="site-host-row">
+          <span class="status-dot" id="site-status-dot"></span>
+          <span class="site-host" id="site-host">正在检测当前标签页...</span>
+        </div>
+        <div class="site-meta">
+          <span id="site-profile-badge" class="profile-badge hidden"></span>
+          <span class="best-badge">MAX <strong id="max-combo-value">0</strong></span>
+        </div>
+      </div>
+      <button type="button" class="btn-site" id="btn-toggle-site">当前站点</button>
+    </section>
+
+    <main class="controls" id="controls-panel">
+      <!-- 粒子特效 -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">粒子爆炸特效</span>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="toggle-particles" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="theme-grid" id="theme-grid">
+          <button type="button" class="theme-pill" data-theme="haruki">Haruki</button>
+          <button type="button" class="theme-pill" data-theme="rainbow">彩虹</button>
+        </div>
+
+        <div class="range-row">
+          <label for="range-particle-count">基准数量 <span class="val" id="val-particle-count">4</span></label>
+          <input type="range" id="range-particle-count" min="2" max="30" step="1" />
+        </div>
+        <div class="range-row">
+          <label for="range-particle-size">大小 <span class="val" id="val-particle-size">3.5</span></label>
+          <input type="range" id="range-particle-size" min="2" max="8" step="0.5" />
+        </div>
+      </section>
+
+      <!-- 震动 & Combo -->
+      <section class="card">
+        <div class="card-head">
+          <span class="card-title">输入框震动</span>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="toggle-shake" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="range-row">
+          <label for="range-shake-intensity">强度 <span class="val" id="val-shake-intensity">3</span></label>
+          <input type="range" id="range-shake-intensity" min="1" max="12" step="1" />
+        </div>
+
+        <div class="field-row">
+          <span class="field-label">震动目标</span>
+          <div class="segmented" data-setting="shakeTarget">
+            <button type="button" data-value="smart">智能输入框</button>
+            <button type="button" data-value="page">整个页面</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="card-head">
+          <span class="card-title">Combo 连击计数</span>
+          <label class="switch switch-sm">
+            <input type="checkbox" id="toggle-combo" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <span class="field-label">显示位置</span>
+          <div class="segmented" data-setting="comboPosition">
+            <button type="button" data-value="input">输入框附近</button>
+            <button type="button" data-value="corner">右上角</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <span class="field-label">结束喷发</span>
+          <div class="segmented" data-setting="eruptionStyle">
+            <button type="button" data-value="volcano">🌋 火山</button>
+            <button type="button" data-value="off">关闭</button>
+          </div>
+        </div>
+
+        <div class="field-row" id="eruption-trigger-row">
+          <span class="field-label">按键喷发</span>
+          <div class="segmented" data-setting="eruptionTrigger">
+            <button type="button" data-value="enter" title="敲击 Enter 立即结算并喷发">Enter</button>
+            <button type="button" data-value="mod_enter" title="敲击 Ctrl/Cmd + Enter 立即结算并喷发">Ctrl/⌘+↵</button>
+            <button type="button" data-value="none" title="键盘不触发，仅等待 Combo 倒计时结束喷发">不触发</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 语言输入法 & 音效 -->
+      <section class="card">
+        <div class="field-row">
+          <span class="field-label">输入法触发</span>
+          <div class="segmented" data-setting="imeMode">
+            <button type="button" data-value="all">全语言实时</button>
+            <button type="button" data-value="commit">仅上屏</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-row">
+          <span class="field-label">打字音效</span>
+          <select id="select-sound-mode" class="select-box">
+            <option value="off">关闭</option>
+            <option value="mechanical">机械轴</option>
+            <option value="spark">电光音效</option>
+            <option value="typewriter">打字机</option>
+          </select>
+        </div>
+        <div class="range-row" id="sound-volume-row">
+          <label for="range-sound-volume">音量 <span class="val" id="val-sound-volume">35%</span></label>
+          <input type="range" id="range-sound-volume" min="5" max="100" step="5" />
+        </div>
+      </section>
+
+      <!-- 站点范围控制 -->
+      <section class="card">
+        <div class="field-row">
+          <span class="field-label">生效范围</span>
+          <div class="segmented" data-setting="siteScope">
+            <button type="button" data-value="all">所有网站</button>
+            <button type="button" data-value="allowlist">仅白名单</button>
+          </div>
+        </div>
+
+        <div id="allowlist-box" class="allowlist-box hidden">
+          <div class="host-chips" id="host-chips"></div>
+          <form class="add-host-form" id="add-host-form">
+            <input
+              type="text"
+              id="input-add-host"
+              data-power-mode-ignore="true"
+              placeholder="输入域名，如 gemini.google.com"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-add">添加</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 即时试打预览框 -->
+      <section class="card preview-card">
+        <div class="preview-label">即时试打（支持中/英/日/韩等所有语言）</div>
+        <fieldset class="input-area-fieldset preview-fieldset">
+          <div
+            id="popup-preview-input"
+            class="preview-editable"
+            contenteditable="true"
+            spellcheck="false"
+            data-placeholder="在这里打字试一下粒子和震动..."
+          ></div>
+        </fieldset>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared & live preview engine -->
+  <script src="../shared/defaults.js"></script>
+  <script src="../content/caret.js"></script>
+  <script src="../content/particles.js"></script>
+  <script src="../content/shake.js"></script>
+  <script src="../content/combo.js"></script>
+  <script src="../content/sound.js"></script>
+  <script src="../content/content.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

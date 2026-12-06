@@ -1,0 +1,228 @@
+(function initPowerModeDefaults(global) {
+  'use strict';
+
+  const ns = (global.__PowerModeExt = global.__PowerModeExt || {});
+
+  const DEFAULT_SETTINGS = {
+    schemaVersion: 3,
+    enabled: true,
+    siteScope: 'all', // 'all' | 'allowlist'
+    allowedHosts: [
+      'gemini.google.com',
+      'chatgpt.com',
+      'claude.ai',
+      'github.com',
+    ],
+    disabledHosts: [],
+    imeMode: 'all', // 'all' (every keystroke in all languages) | 'commit' (only committed text)
+    particlesEnabled: true,
+    particleCount: 4,
+    particleSize: 3.5,
+    particleTheme: 'haruki', // 'haruki' | 'rainbow'
+    shakeEnabled: true,
+    shakeIntensity: 3,
+    shakeTarget: 'smart', // 'smart' (input box / site container) | 'page'
+    comboEnabled: true,
+    comboTimeoutMs: 3000,
+    comboPosition: 'input', // 'input' | 'corner'
+    eruptionStyle: 'volcano', // 'volcano' | 'off'
+    eruptionTrigger: 'enter', // 'enter' | 'mod_enter' | 'none'
+    eruptionMaxDurationMs: 5000,
+    soundMode: 'off', // 'off' | 'mechanical' | 'spark' | 'typewriter'
+    soundVolume: 0.35,
+  };
+
+  /**
+   * Built-in site profiles avoid brittle framework hashes (like Angular's _ngcontent-*)
+   * and target semantic / stable container selectors instead.
+   */
+  const SITE_PROFILES = {
+    'gemini.google.com': {
+      name: 'Google Gemini',
+      containerSelectors: [
+        'fieldset.input-area-fieldset',
+        '.input-area-container',
+        '.input-area',
+        'rich-textarea',
+      ],
+    },
+    'chatgpt.com': {
+      name: 'ChatGPT',
+      containerSelectors: [
+        'form[data-type="unified-composer"]',
+        'main form',
+        '#prompt-textarea',
+      ],
+    },
+    'chat.openai.com': {
+      name: 'ChatGPT',
+      containerSelectors: [
+        'form[data-type="unified-composer"]',
+        'main form',
+        '#prompt-textarea',
+      ],
+    },
+    'claude.ai': {
+      name: 'Claude',
+      containerSelectors: [
+        'fieldset',
+        '[data-testid="chat-input-ssr"]',
+        '.ProseMirror',
+      ],
+    },
+    'github.com': {
+      name: 'GitHub',
+      containerSelectors: [
+        '.comment-form-textarea',
+        '.MarkdownInput-module__textArea',
+        'textarea',
+      ],
+    },
+  };
+
+  const PARTICLE_PALETTES = {
+    haruki: [
+      '#4285F4',
+      '#60A5FA',
+      '#38BDF8',
+      '#9B72CB',
+      '#A78BFA',
+      '#D96570',
+      '#F472B6',
+    ],
+    // Unlocked & blended into Haruki once APS >= 3: vivid red / pink / purple / yellow / gold
+    harukiVibrant: [
+      '#FF2E54', // vivid red
+      '#FF4D6D', // crimson coral
+      '#FF4FB8', // hot pink
+      '#F43F8E', // neon rose pink
+      '#C026D3', // vibrant magenta-purple
+      '#A855F7', // electric purple
+      '#FFE600', // bright yellow
+      '#FACC15', // sunburst yellow
+      '#FFB703', // rich gold
+      '#FFD166', // radiant warm gold
+    ],
+  };
+
+  function normalizeHost(host) {
+    if (!host || typeof host !== 'string') return '';
+    return host
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, '')
+      .replace(/\/.*$/, '')
+      .replace(/:\d+$/, '');
+  }
+
+  function hostMatches(hostname, pattern) {
+    const h = normalizeHost(hostname);
+    const p = normalizeHost(pattern);
+    if (!h || !p) return false;
+    if (p.startsWith('*.')) {
+      const suffix = p.slice(2);
+      return h === suffix || h.endsWith('.' + suffix);
+    }
+    return h === p || h.endsWith('.' + p);
+  }
+
+  function isSiteEnabled(settings, hostname) {
+    if (!settings || !settings.enabled) return false;
+    const h = normalizeHost(hostname);
+    if (!h) {
+      // Allow local file:// pages in 'all' mode
+      return settings.siteScope === 'all';
+    }
+
+    const disabled = Array.isArray(settings.disabledHosts)
+      ? settings.disabledHosts
+      : [];
+    if (disabled.some((item) => hostMatches(h, item))) {
+      return false;
+    }
+
+    if (settings.siteScope === 'allowlist') {
+      const allowed = Array.isArray(settings.allowedHosts)
+        ? settings.allowedHosts
+        : [];
+      return allowed.some((item) => hostMatches(h, item));
+    }
+
+    return true;
+  }
+
+  function getSiteProfile(hostname) {
+    const h = normalizeHost(hostname);
+    if (!h) return null;
+    if (SITE_PROFILES[h]) return SITE_PROFILES[h];
+    for (const key of Object.keys(SITE_PROFILES)) {
+      if (hostMatches(h, key)) {
+        return SITE_PROFILES[key];
+      }
+    }
+    return null;
+  }
+
+  function mergeSettings(stored) {
+    const base = Object.assign({}, DEFAULT_SETTINGS);
+    const prevVersion =
+      stored && typeof stored === 'object' ? Number(stored.schemaVersion) || 1 : DEFAULT_SETTINGS.schemaVersion;
+    if (stored && typeof stored === 'object') {
+      Object.assign(base, stored);
+    }
+    // Migrate legacy v1 stored timeout (4s/6s) to the updated 3s combo window
+    if (prevVersion < 2) {
+      base.comboTimeoutMs = DEFAULT_SETTINGS.comboTimeoutMs;
+      base.eruptionMaxDurationMs = DEFAULT_SETTINGS.eruptionMaxDurationMs;
+    }
+    // Migrate untouched v1/v2 defaults (11 / 4) to the new cleaner defaults (4 / 3.5)
+    if (prevVersion < 3) {
+      if (Number(base.particleCount) === 11 || Number(base.particleCount) === 14) {
+        base.particleCount = DEFAULT_SETTINGS.particleCount;
+      }
+      if (Number(base.particleSize) === 4) {
+        base.particleSize = DEFAULT_SETTINGS.particleSize;
+      }
+    }
+    base.schemaVersion = DEFAULT_SETTINGS.schemaVersion;
+    base.allowedHosts = Array.isArray(base.allowedHosts)
+      ? base.allowedHosts.map(normalizeHost).filter(Boolean)
+      : DEFAULT_SETTINGS.allowedHosts.slice();
+    base.disabledHosts = Array.isArray(base.disabledHosts)
+      ? base.disabledHosts.map(normalizeHost).filter(Boolean)
+      : [];
+    base.particleCount = Math.max(2, Math.min(35, Number(base.particleCount) || 4));
+    base.particleSize = Math.max(2, Math.min(8, Number(base.particleSize) || 3.5));
+    base.shakeIntensity = Math.max(1, Math.min(14, Number(base.shakeIntensity) || 3));
+    base.comboTimeoutMs = Math.max(1000, Math.min(15000, Number(base.comboTimeoutMs) || 3000));
+    base.eruptionMaxDurationMs = Math.max(
+      1500,
+      Math.min(15000, Number(base.eruptionMaxDurationMs) || 5000)
+    );
+    base.soundVolume = Math.max(0.05, Math.min(1, Number(base.soundVolume) || 0.35));
+
+    // Only 'haruki' and 'rainbow' themes are supported; migrate legacy values gracefully
+    if (base.particleTheme !== 'haruki' && base.particleTheme !== 'rainbow') {
+      base.particleTheme = 'haruki';
+    }
+    // Only 'volcano' and 'off' eruption styles are supported
+    if (base.eruptionStyle !== 'volcano' && base.eruptionStyle !== 'off') {
+      base.eruptionStyle = 'volcano';
+    }
+    if (!['enter', 'mod_enter', 'none'].includes(base.eruptionTrigger)) {
+      base.eruptionTrigger = 'enter';
+    }
+    return base;
+  }
+
+  ns.defaults = {
+    DEFAULT_SETTINGS,
+    SITE_PROFILES,
+    PARTICLE_PALETTES,
+    normalizeHost,
+    hostMatches,
+    isSiteEnabled,
+    getSiteProfile,
+    mergeSettings,
+  };
+})(globalThis);
