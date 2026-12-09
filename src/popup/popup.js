@@ -50,13 +50,11 @@
 
   function syncPreviewEngine() {
     if (!ns.controller) return;
-    // Always keep the popup's own mini preview sandbox active regardless of site allowlist,
-    // and anchor Combo HUD near the preview box so it never covers the header toggle.
+    // Always keep the popup's own mini preview sandbox active regardless of site allowlist
     ns.controller.updateSettings(
       Object.assign({}, settings, {
         siteScope: 'all',
         disabledHosts: [],
-        comboPosition: 'input',
       })
     );
   }

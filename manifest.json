@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Power Mode Typing",
-  "version": "1.0.0",
-  "description": "Atom-style Power Mode for web inputs: APS-reactive heart particles, shake, combo counter & customizable volcano eruptions.",
+  "name": "Fun Typing",
+  "version": "1.0.1",
+  "description": "Make browser typing fun & relaxing: speed-reactive heart particles, gentle shake, combo counter & customizable volcano eruptions.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
@@ -13,7 +13,7 @@
     "activeTab"
   ],
   "action": {
-    "default_title": "Power Mode Typing",
+    "default_title": "Fun Typing",
     "default_popup": "src/popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

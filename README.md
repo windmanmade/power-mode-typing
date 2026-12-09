@@ -1,6 +1,6 @@
-# Power Mode Typing (Chrome Extension)
+# Fun Typing (Chrome Extension)
 
-将经典 Atom 编辑器插件 `activate-power-mode` 的打字动画效果带到 Chrome 浏览器网页输入框中，并针对 `https://gemini.google.com/app` 等现代富文本站点做了专项适配。
+原名 `Power Mode Typing`，将经典 Atom 编辑器插件 `activate-power-mode` 的打字动画效果带到 Chrome 浏览器网页输入框中，让日常打字更解压好玩，并针对 `https://gemini.google.com/app` 等现代富文本站点做了专项适配。
 
 ## 核心特性
 
@@ -9,7 +9,7 @@
   - `contenteditable` 富文本编辑器（Gemini、ChatGPT、Claude、Notion、X 等）：只读 `Selection / Range` 测算光标位置，不篡改宿主 DOM，避免 Angular/Quill/ProseMirror 光标跳动。
   - 原生 `<textarea>` 与 `<input>`：通过 Shadow DOM 内隐藏 Mirror Div 精确计算光标像素坐标。
   - 自动跳过 `<input type="password">` 密码框。
-- **Gemini 专项优化**：不依赖易变的 Angular `_ngcontent-*` 哈希属性，自动定位 `fieldset.input-area-fieldset` 作为局部震动容器与 Combo 浮层锚点，视觉精致且不影响页面其他浮层定位。
+- **Gemini 专项优化**：不依赖易变的 Angular `_ngcontent-*` 哈希属性，自动定位 `fieldset.input-area-fieldset` 作为局部震动容器，视觉精致且不影响页面其他浮层定位；Combo 浮层支持固定在**右上角（默认）**或**右下角**。
 - **经典 Power Mode 套件 + APS 动态爆发 + 爱心火山喷发**：
   - **实时 APS（Actions Per Second）**：与 Combo 组合以小字同屏展示；打字速度 `≤ 1/s` 时只弹出零星几颗小爱心，`≥ 5/s` 释放大量爱心、光束与星芒；APS 动效分三档：`[1, 4]` 柔和微弹、`[5, 7]` 随数值渐进激烈、`[8, +∞)` 顶峰色散残影。
   - **高帧率 Canvas 爱心粒子系统**（适配 macOS Retina 与 120Hz ProMotion，精选 `Haruki` 与 `彩虹` 2 套配色；`Haruki` 在 `APS ≥ 3` 时自动点亮红/粉/紫/黄/金鲜艳色；默认基准数量 `4`、大小 `3.5`）

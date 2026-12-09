@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Power Mode Typing — Interactive Test Playground</title>
+  <title>Fun Typing — Interactive Test Playground</title>
   <style>
     :root {
       color-scheme: dark;
@@ -144,7 +144,7 @@
 <body>
   <div class="page">
     <header>
-      <h1>Power Mode Typing — 本地仿真测试场</h1>
+      <h1>Fun Typing — 本地仿真测试场</h1>
       <p>模拟 Google Gemini 输入框（<code>fieldset.input-area-fieldset</code>）与原生表单，支持直接测试英文、中文拼音输入法、日文/韩文及密码框排除。</p>
     </header>
 
@@ -182,6 +182,13 @@
           <option value="enter" selected>Enter 喷发 (默认)</option>
           <option value="mod_enter">Ctrl/Cmd + Enter 喷发</option>
           <option value="none">键盘不触发 (仅超时)</option>
+        </select>
+      </label>
+      <label>
+        显示位置
+        <select id="demo-position">
+          <option value="top-right" selected>右上角 (默认)</option>
+          <option value="bottom-right">右下角</option>
         </select>
       </label>
       <label>
@@ -251,6 +258,7 @@
       const shakeEl = document.getElementById('demo-shake');
       const eruptionEl = document.getElementById('demo-eruption');
       const triggerEl = document.getElementById('demo-eruption-trigger');
+      const positionEl = document.getElementById('demo-position');
       const timeoutEl = document.getElementById('demo-timeout');
       const imeEl = document.getElementById('demo-ime');
       const telemetryEl = document.getElementById('demo-telemetry');
@@ -264,6 +272,7 @@
             shakeIntensity: Number(shakeEl.value),
             eruptionStyle: eruptionEl.value,
             eruptionTrigger: triggerEl.value,
+            comboPosition: positionEl.value,
             comboTimeoutMs: Number(timeoutEl.value),
             imeMode: imeEl.value,
           })
@@ -275,6 +284,7 @@
       shakeEl.addEventListener('input', applyDemoControls);
       eruptionEl.addEventListener('change', applyDemoControls);
       triggerEl.addEventListener('change', applyDemoControls);
+      positionEl.addEventListener('change', applyDemoControls);
       timeoutEl.addEventListener('change', applyDemoControls);
       imeEl.addEventListener('change', applyDemoControls);
 

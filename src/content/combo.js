@@ -80,7 +80,7 @@
       this.hitTimestamps = [];
 
       this.timeoutMs = 3000;
-      this.positionMode = 'input';
+      this.positionMode = 'top-right';
       this.eruptionStyle = 'volcano';
       this.eruptionMaxDurationMs = 5000;
       this.theme = 'haruki';
@@ -552,7 +552,8 @@
 
       this.phase = 'active';
       this.timeoutMs = settings.comboTimeoutMs || 3000;
-      this.positionMode = settings.comboPosition || 'input';
+      this.positionMode =
+        settings.comboPosition === 'bottom-right' ? 'bottom-right' : 'top-right';
       this.eruptionStyle = settings.eruptionStyle || 'volcano';
       this.eruptionMaxDurationMs = settings.eruptionMaxDurationMs || 5000;
       this.theme = settings.particleTheme || 'haruki';
@@ -711,41 +712,19 @@
     }
 
     updatePosition() {
-      const minTop = this.phase === 'erupting' ? 46 : 16;
-
-      if (this.positionMode === 'corner' || !this.anchorEl || !this.anchorEl.isConnected) {
-        this.container.style.left = '';
-        this.container.style.right = '26px';
-        this.container.style.top = `${Math.max(minTop, 42)}px`;
-        return;
-      }
-
-      const rect = this.anchorEl.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) {
-        this.container.style.left = '';
-        this.container.style.right = '26px';
-        this.container.style.top = `${Math.max(minTop, 42)}px`;
-        return;
-      }
-
-      const hudHeight = 88;
-      const hudWidth = 148;
-      let top = rect.top - hudHeight - 10;
-      if (top < minTop) {
-        const belowTop = rect.bottom + 14;
-        if (belowTop + hudHeight + 12 <= window.innerHeight) {
-          top = Math.max(minTop, belowTop);
-        } else {
-          top = minTop;
-        }
-      }
-
-      let right = window.innerWidth - rect.right;
-      right = Math.max(14, Math.min(window.innerWidth - hudWidth - 14, right));
-
       this.container.style.left = '';
-      this.container.style.top = `${Math.round(top)}px`;
-      this.container.style.right = `${Math.round(right)}px`;
+      this.container.style.right = '26px';
+
+      if (this.positionMode === 'bottom-right') {
+        this.container.style.top = 'auto';
+        this.container.style.bottom = '26px';
+        return;
+      }
+
+      // Default: top-right (with comfortable headroom above the card for volcano eruption)
+      const minTop = this.phase === 'erupting' ? 48 : 42;
+      this.container.style.bottom = 'auto';
+      this.container.style.top = `${minTop}px`;
     }
 
     _tickActive(now) {
@@ -911,7 +890,8 @@
         this.comboEnabled = Boolean(settings.comboEnabled);
         this.eruptionStyle = settings.eruptionStyle || 'volcano';
         this.eruptionMaxDurationMs = settings.eruptionMaxDurationMs || 5000;
-        this.positionMode = settings.comboPosition || 'input';
+        this.positionMode =
+          settings.comboPosition === 'bottom-right' ? 'bottom-right' : 'top-right';
         this.theme = settings.particleTheme || 'haruki';
       }
       if (

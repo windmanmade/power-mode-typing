@@ -4,7 +4,7 @@
   const ns = (global.__PowerModeExt = global.__PowerModeExt || {});
 
   const DEFAULT_SETTINGS = {
-    schemaVersion: 3,
+    schemaVersion: 4,
     enabled: true,
     siteScope: 'all', // 'all' | 'allowlist'
     allowedHosts: [
@@ -24,7 +24,7 @@
     shakeTarget: 'smart', // 'smart' (input box / site container) | 'page'
     comboEnabled: true,
     comboTimeoutMs: 3000,
-    comboPosition: 'input', // 'input' | 'corner'
+    comboPosition: 'top-right', // 'top-right' | 'bottom-right'
     eruptionStyle: 'volcano', // 'volcano' | 'off'
     eruptionTrigger: 'enter', // 'enter' | 'mod_enter' | 'none'
     eruptionMaxDurationMs: 5000,
@@ -208,6 +208,10 @@
     // Only 'volcano' and 'off' eruption styles are supported
     if (base.eruptionStyle !== 'volcano' && base.eruptionStyle !== 'off') {
       base.eruptionStyle = 'volcano';
+    }
+    // Only 'top-right' and 'bottom-right' positions are supported; migrate legacy 'input'/'corner'
+    if (base.comboPosition !== 'top-right' && base.comboPosition !== 'bottom-right') {
+      base.comboPosition = 'top-right';
     }
     if (!['enter', 'mod_enter', 'none'].includes(base.eruptionTrigger)) {
       base.eruptionTrigger = 'enter';
