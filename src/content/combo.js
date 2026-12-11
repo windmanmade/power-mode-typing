@@ -3,6 +3,7 @@
 
   const ns = (global.__PowerModeExt = global.__PowerModeExt || {});
 
+  // HUD copy stays English in every locale. Popup strings are translated separately.
   const MILESTONES = [
     { count: 10, text: 'NICE!' },
     { count: 25, text: 'SUPER!' },
@@ -14,6 +15,9 @@
     { count: 300, text: 'LEGENDARY!' },
     { count: 500, text: 'TRANSCENDENT!' },
   ];
+
+  // Slightly longer than the .pm-hud.pm-idle-fade opacity transition.
+  const IDLE_FADE_CLEANUP_MS = 760;
 
   const VOLCANO_SVG = `
     <svg viewBox="0 0 72 38" width="66" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -73,7 +77,7 @@
       this.shadowRoot = shadowRoot;
       this.callbacks = callbacks || {};
 
-      this.phase = 'idle'; // 'idle' | 'active' | 'erupting' | 'cooldown'
+      this.phase = 'idle'; // 'idle' | 'active' | 'draining' | 'erupting' | 'cooldown'
       this.count = 0;
       this.maxCombo = 0;
       this.aps = 0;
@@ -101,9 +105,18 @@
       this.apsPopAnim = null;
       this.calloutAnim = null;
       this.saveTimer = 0;
+      this.fadeTimerId = 0;
+      this.drainFrom = 0;
+      this.drainStartedAt = 0;
+      // True only for the explicit "auto after a pause" trigger. See resolveIdleSettlement.
+      this.autoEruptOnTimeout = false;
 
       this._buildDOM();
       this._loadMaxCombo();
+    }
+
+    _maxLabel(value) {
+      return `MAX ${value}`;
     }
 
     _buildDOM() {
@@ -202,24 +215,37 @@
           display: flex;
           flex-direction: column;
           align-items: flex-end;
-          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+          font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", Roboto, sans-serif;
           opacity: 0;
           transform: translate3d(0, 6px, 0) scale(0.95);
-          transition: opacity 220ms ease, transform 220ms ease, top 180ms ease;
+          max-width: min(280px, calc(100vw - 40px));
+          transition: opacity 220ms ease, transform 220ms ease, top 180ms ease, bottom 180ms ease;
         }
         .pm-hud.pm-visible {
           opacity: 1;
           transform: translate3d(0, 0, 0) scale(1);
         }
+        /* Idle dismiss is slower than the snappy fade-in on the next combo. */
+        .pm-hud.pm-idle-fade {
+          transition: opacity 700ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1), top 180ms ease, bottom 180ms ease;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .pm-hud,
+          .pm-hud.pm-idle-fade {
+            transition-duration: 120ms;
+          }
+        }
         .pm-callout {
           font-size: 11px;
           font-weight: 800;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
+          letter-spacing: 0.04em;
           color: #FFD166;
           text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
           margin-bottom: 4px;
           min-height: 15px;
+          max-width: 220px;
+          line-height: 1.25;
+          text-align: right;
           opacity: 0;
         }
         .pm-card {
@@ -228,6 +254,7 @@
           flex-direction: column;
           align-items: flex-end;
           min-width: 118px;
+          max-width: 100%;
           padding: 7px 12px 7px 14px;
           border-radius: 12px;
           background: rgba(15, 20, 34, 0.84);
@@ -289,7 +316,9 @@
         .pm-label {
           font-size: 10px;
           font-weight: 800;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.04em;
+          line-height: 1.15;
+          max-width: 112px;
           color: rgba(255, 255, 255, 0.88);
         }
         .pm-best {
@@ -400,7 +429,7 @@
 
       this.bestEl = document.createElement('span');
       this.bestEl.className = 'pm-best';
-      this.bestEl.textContent = 'MAX 0';
+      this.bestEl.textContent = this._maxLabel(0);
 
       labelCol.appendChild(this.labelEl);
       labelCol.appendChild(this.bestEl);
@@ -446,7 +475,7 @@
           chrome.storage.local.get(['maxCombo'], (res) => {
             if (res && typeof res.maxCombo === 'number' && res.maxCombo > this.maxCombo) {
               this.maxCombo = res.maxCombo;
-              this.bestEl.textContent = `MAX ${this.maxCombo}`;
+              this.bestEl.textContent = this._maxLabel(this.maxCombo);
             }
           });
         }
@@ -541,6 +570,18 @@
       const now = performance.now();
       let interruptedEruption = false;
 
+      // A keystroke during the idle fade starts a fresh combo and fades the HUD back in.
+      // A keystroke during the countdown keeps the number on screen and counts up from it.
+      if (this.fadeTimerId) {
+        window.clearTimeout(this.fadeTimerId);
+        this.fadeTimerId = 0;
+      }
+      this.container.classList.remove('pm-idle-fade');
+      if (this.phase === 'draining' && this.rafId) {
+        window.cancelAnimationFrame(this.rafId);
+        this.rafId = 0;
+      }
+
       // If user starts typing while energy is erupting (or cooling down),
       // immediately stop the eruption and restart combo & APS statistics from scratch!
       if (this.phase === 'erupting' || this.phase === 'cooldown') {
@@ -551,7 +592,9 @@
       }
 
       this.phase = 'active';
-      this.timeoutMs = settings.comboTimeoutMs || 3000;
+      const idle = ns.defaults.resolveIdleSettlement(settings);
+      this.autoEruptOnTimeout = idle.autoErupt;
+      this.timeoutMs = idle.timeoutMs;
       this.positionMode =
         settings.comboPosition === 'bottom-right' ? 'bottom-right' : 'top-right';
       this.eruptionStyle = settings.eruptionStyle || 'volcano';
@@ -575,7 +618,7 @@
       this.numberEl.style.color = color;
       this.barFillEl.style.background = color;
       this.barFillEl.style.transform = 'scaleX(1)';
-      this.bestEl.textContent = `MAX ${this.maxCombo}`;
+      this.bestEl.textContent = this._maxLabel(this.maxCombo);
       this._renderAps(this.aps);
       this.lastApsRenderAt = now;
 
@@ -736,13 +779,24 @@
       const remaining = this.expiresAt - now;
       if (remaining <= 0) {
         this.rafId = 0;
-        this.aps = 0;
-        this.hitTimestamps.length = 0;
-        this._renderAps(0);
-
-        if (this.comboEnabled && this.count > 0 && this.eruptionStyle !== 'off') {
+        // "none" is the explicit auto-after-pause choice and still erupts here.
+        // Otherwise the number counts down; only the shortcut erupts.
+        if (
+          this.comboEnabled &&
+          this.count > 0 &&
+          this.autoEruptOnTimeout &&
+          this.eruptionStyle !== 'off'
+        ) {
+          this.aps = 0;
+          this.hitTimestamps.length = 0;
+          this._renderAps(0);
           this._startEruption();
+        } else if (this.comboEnabled && this.count > 0) {
+          this._startDrain(now);
         } else {
+          this.aps = 0;
+          this.hitTimestamps.length = 0;
+          this._renderAps(0);
           this.reset();
         }
         return;
@@ -802,7 +856,7 @@
       this.barFillEl.style.background =
         'linear-gradient(90deg, #FF3B5C, #FF7B00, #FFD166)';
       this.barFillEl.style.transform = 'scaleX(1)';
-      this._renderAps(0, '能量喷发中');
+      this._renderAps(0, 'Erupting');
 
       const total = this.eruptionInitial;
       const maxDurationMs = Math.max(1500, this.eruptionMaxDurationMs || 5000);
@@ -894,8 +948,9 @@
           settings.comboPosition === 'bottom-right' ? 'bottom-right' : 'top-right';
         this.theme = settings.particleTheme || 'haruki';
       }
+      const canSettle = this.phase === 'active' || this.phase === 'draining';
       if (
-        this.phase !== 'active' ||
+        !canSettle ||
         !this.comboEnabled ||
         this.count <= 0 ||
         this.eruptionStyle === 'off'
@@ -913,6 +968,78 @@
       return true;
     }
 
+    // Count the on-screen combo down to 0. Typing in hit() cancels this and adds upward.
+    _startDrain(now) {
+      this.phase = 'draining';
+      this.drainFrom = this.count;
+      this.drainStartedAt = now;
+      this.aps = 0;
+      this.hitTimestamps.length = 0;
+      this._renderAps(0);
+      this.labelEl.textContent = 'COMBO';
+      this.barFillEl.style.background = '#FF5E6C';
+      this.barFillEl.style.transform = 'scaleX(1)';
+      this.rafId = window.requestAnimationFrame((t) => this._tickDrain(t));
+    }
+
+    _tickDrain(now) {
+      if (this.phase !== 'draining') {
+        this.rafId = 0;
+        return;
+      }
+
+      const drainMs = (ns.defaults && ns.defaults.DRAIN_MS) || 3000;
+      const elapsed = Math.max(0, now - this.drainStartedAt);
+      const progress = Math.min(1, elapsed / drainMs);
+      const next = progress >= 1 ? 0 : Math.ceil(this.drainFrom * (1 - progress));
+
+      if (next !== this.count) {
+        this.count = next;
+        this.numberEl.textContent = String(next);
+        this.numberEl.style.color = next > 0 ? getTierColor(next) : '#94A3B8';
+        this._animatePop(1.08);
+      }
+      this.barFillEl.style.transform = `scaleX(${(1 - progress).toFixed(4)})`;
+
+      if (next === 0) {
+        this.rafId = 0;
+        this._fadeOutAndReset();
+        return;
+      }
+
+      this.rafId = window.requestAnimationFrame((t) => this._tickDrain(t));
+    }
+
+    // Drain finished at 0: fade the card and clear the combo so the next key starts at 1.
+    _fadeOutAndReset() {
+      if (this.rafId) {
+        window.cancelAnimationFrame(this.rafId);
+        this.rafId = 0;
+      }
+      if (this.fadeTimerId) {
+        window.clearTimeout(this.fadeTimerId);
+        this.fadeTimerId = 0;
+      }
+      this.phase = 'idle';
+      this.count = 0;
+      this.aps = 0;
+      this.hitTimestamps.length = 0;
+      this.barFillEl.style.transform = 'scaleX(0)';
+      this.apsRowEl.classList.remove('pm-aps-gentle', 'pm-aps-intense', 'pm-aps-peak');
+      if (this.apsPopAnim) {
+        this.apsPopAnim.cancel();
+        this.apsPopAnim = null;
+      }
+      this.container.classList.add('pm-idle-fade');
+      this.container.classList.remove('pm-visible');
+      this.fadeTimerId = window.setTimeout(() => {
+        this.fadeTimerId = 0;
+        if (this.phase === 'idle') {
+          this.container.classList.remove('pm-idle-fade');
+        }
+      }, IDLE_FADE_CLEANUP_MS);
+    }
+
     reset() {
       this._abortEruption();
       this.phase = 'idle';
@@ -924,6 +1051,10 @@
 
     hide() {
       this._abortEruption();
+      if (this.fadeTimerId) {
+        window.clearTimeout(this.fadeTimerId);
+        this.fadeTimerId = 0;
+      }
       if (this.rafId) {
         window.cancelAnimationFrame(this.rafId);
         this.rafId = 0;
@@ -936,6 +1067,7 @@
       if (this.phase !== 'idle') {
         this.phase = 'idle';
       }
+      this.container.classList.remove('pm-idle-fade');
       this.container.classList.remove('pm-visible');
     }
 

@@ -1,0 +1,204 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "Saisie plus ludique et calme : cœurs selon la vitesse, secousse légère, combo et volcans réglables."
+  },
+  "popupTagline": {
+    "message": "Fun et calme — toutes les langues"
+  },
+  "toggleGlobal": {
+    "message": "Activer ou désactiver les effets"
+  },
+  "popupMax": {
+    "message": "MAX"
+  },
+  "siteDetecting": {
+    "message": "Vérification de l’onglet…"
+  },
+  "siteUnsupported": {
+    "message": "Cette page ne peut pas lancer l’extension"
+  },
+  "siteUnavailable": {
+    "message": "Indisponible"
+  },
+  "siteTuned": {
+    "message": "✨ adapté à $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "Pause"
+  },
+  "siteResume": {
+    "message": "Reprendre"
+  },
+  "siteAllow": {
+    "message": "Autoriser"
+  },
+  "siteDeny": {
+    "message": "Retirer"
+  },
+  "sitePauseHint": {
+    "message": "Mettre les effets en pause sur ce site"
+  },
+  "siteResumeHint": {
+    "message": "Réactiver les effets sur ce site"
+  },
+  "siteAllowHint": {
+    "message": "Ajouter ce site à la liste autorisée"
+  },
+  "siteDenyHint": {
+    "message": "Retirer ce site de la liste autorisée"
+  },
+  "removeHostTitle": {
+    "message": "Retirer $host$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "Cœurs"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "Arc-en-ciel"
+  },
+  "particleCount": {
+    "message": "Nombre"
+  },
+  "particleSize": {
+    "message": "Taille"
+  },
+  "shakeTitle": {
+    "message": "Secousse"
+  },
+  "shakeIntensity": {
+    "message": "Intensité"
+  },
+  "shakeTarget": {
+    "message": "Cible"
+  },
+  "shakeSmart": {
+    "message": "Champ"
+  },
+  "shakePage": {
+    "message": "Page entière"
+  },
+  "comboTitle": {
+    "message": "Combo"
+  },
+  "comboPosition": {
+    "message": "Position"
+  },
+  "posTopRight": {
+    "message": "Haut droite"
+  },
+  "posBottomRight": {
+    "message": "Bas droite"
+  },
+  "posTopHint": {
+    "message": "Coin supérieur droit"
+  },
+  "posBottomHint": {
+    "message": "Coin inférieur droit"
+  },
+  "eruptionLabel": {
+    "message": "Éruption"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 Volcan"
+  },
+  "eruptionOff": {
+    "message": "Non"
+  },
+  "triggerLabel": {
+    "message": "Touche"
+  },
+  "triggerEnter": {
+    "message": "Entrée"
+  },
+  "triggerEnterHint": {
+    "message": "Entrée lance l’éruption. L’Entrée de l’IME et Maj+Entrée sont ignorées."
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Ctrl ou ⌘ + Entrée lance l’éruption."
+  },
+  "triggerAuto": {
+    "message": "Auto"
+  },
+  "triggerAutoHint": {
+    "message": "Pas de raccourci. Éruption après environ 3 secondes sans frappe."
+  },
+  "imeLabel": {
+    "message": "Frappe"
+  },
+  "imeAll": {
+    "message": "Chaque touche"
+  },
+  "imeCommit": {
+    "message": "Validé"
+  },
+  "imeAllHint": {
+    "message": "Réagit à chaque frappe, y compris la préédition IME."
+  },
+  "imeCommitHint": {
+    "message": "Réagit seulement quand le texte est validé."
+  },
+  "soundLabel": {
+    "message": "Sons"
+  },
+  "soundOff": {
+    "message": "Aucun"
+  },
+  "soundMechanical": {
+    "message": "Mécanique"
+  },
+  "soundSpark": {
+    "message": "Étincelle"
+  },
+  "soundTypewriter": {
+    "message": "Machine à écrire"
+  },
+  "soundVolume": {
+    "message": "Volume"
+  },
+  "scopeLabel": {
+    "message": "Sites"
+  },
+  "scopeAll": {
+    "message": "Tous les sites"
+  },
+  "scopeAllow": {
+    "message": "Liste"
+  },
+  "scopeAllHint": {
+    "message": "Sur tous les sites. Le site actuel peut être mis en pause."
+  },
+  "scopeAllowHint": {
+    "message": "Uniquement sur les domaines ajoutés ci-dessous."
+  },
+  "hostPlaceholder": {
+    "message": "Domaine, p. ex. gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "Ajouter"
+  },
+  "previewLabel": {
+    "message": "Essayer — toutes les langues"
+  },
+  "previewPlaceholder": {
+    "message": "Tapez ici pour voir les particules et la secousse…"
+  }
+}

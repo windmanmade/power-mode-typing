@@ -167,7 +167,7 @@
       </label>
       <label>
         震动强度
-        <input type="range" id="demo-shake" min="1" max="12" value="3" />
+        <input type="range" id="demo-shake" min="1" max="12" value="1" />
       </label>
       <label>
         结束喷发
@@ -181,7 +181,7 @@
         <select id="demo-eruption-trigger">
           <option value="enter" selected>Enter 喷发 (默认)</option>
           <option value="mod_enter">Ctrl/Cmd + Enter 喷发</option>
-          <option value="none">键盘不触发 (仅超时)</option>
+          <option value="none">自动（停顿约 3 秒后喷发）</option>
         </select>
       </label>
       <label>
@@ -192,10 +192,10 @@
         </select>
       </label>
       <label>
-        连击等待
+        连击等待（仅「自动」喷发生效）
         <select id="demo-timeout">
-          <option value="3000" selected>3.0s (默认)</option>
-          <option value="1500">1.5s (快速测试)</option>
+          <option value="3000" selected>3.0s（自动喷发）</option>
+          <option value="1500">1.5s（快速测试自动喷发）</option>
         </select>
       </label>
       <label>
@@ -244,6 +244,7 @@
 
   <!-- Load exact same extension scripts directly for standalone local testing -->
   <script src="../src/shared/defaults.js"></script>
+  <script src="../src/shared/i18n.js"></script>
   <script src="../src/content/caret.js"></script>
   <script src="../src/content/particles.js"></script>
   <script src="../src/content/shake.js"></script>
@@ -292,8 +293,9 @@
         if (!ctrl) return;
         const st = ctrl.getComboState();
         const cfg = ctrl.getSettings();
+        const idle = window.__PowerModeExt.defaults.resolveIdleSettlement(cfg);
         telemetryEl.textContent =
-          `阶段: ${st.phase} | Combo: ${st.combo} | APS: ${st.aps.toFixed(1)}/s [${st.apsTier || 'calm'}] | 上次粒子数: ${st.lastBurstCount} | 最高记录: ${st.maxCombo} | 喷发: ${cfg.eruptionStyle} (${cfg.eruptionTrigger})`;
+          `阶段: ${st.phase} | Combo: ${st.combo} | APS: ${st.aps.toFixed(1)}/s [${st.apsTier || 'calm'}] | 上次粒子数: ${st.lastBurstCount} | 最高记录: ${st.maxCombo} | 喷发: ${cfg.eruptionStyle} (${cfg.eruptionTrigger}) | 空闲: ${idle.autoErupt ? `喷发 ${idle.timeoutMs}ms` : `停打 ${idle.timeoutMs}ms 后倒数 ${idle.drainMs}ms`}`;
       }
 
       document.addEventListener('input', renderTelemetry, true);

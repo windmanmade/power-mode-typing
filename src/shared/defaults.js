@@ -20,13 +20,14 @@
     particleSize: 3.5,
     particleTheme: 'haruki', // 'haruki' | 'rainbow'
     shakeEnabled: true,
-    shakeIntensity: 3,
+    // New installs only. mergeSettings keeps any stored number, including the old default of 3.
+    shakeIntensity: 1,
     shakeTarget: 'smart', // 'smart' (input box / site container) | 'page'
     comboEnabled: true,
     comboTimeoutMs: 3000,
     comboPosition: 'top-right', // 'top-right' | 'bottom-right'
     eruptionStyle: 'volcano', // 'volcano' | 'off'
-    eruptionTrigger: 'enter', // 'enter' | 'mod_enter' | 'none'
+    eruptionTrigger: 'enter', // 'enter' | 'mod_enter' | 'none' (none = erupt after comboTimeoutMs)
     eruptionMaxDurationMs: 5000,
     soundMode: 'off', // 'off' | 'mechanical' | 'spark' | 'typewriter'
     soundVolume: 0.35,
@@ -163,6 +164,33 @@
     return null;
   }
 
+  // After this much silence, Enter / Ctrl(Cmd)+Enter combos stop growing and count down.
+  const IDLE_BEFORE_DRAIN_MS = 5000;
+  // The countdown itself. Reaching 0 fades the HUD. Typing during it resumes upward.
+  const DRAIN_MS = 3000;
+
+  /**
+   * What should happen when the user simply stops typing.
+   * - enter / mod_enter: no eruption. After IDLE_BEFORE_DRAIN_MS the number counts
+   *   down to 0 over DRAIN_MS, then the HUD fades. A keystroke during the drain
+   *   continues from the number still on screen.
+   * - none: explicit "auto after a pause" — keep erupting at comboTimeoutMs (default 3s).
+   * Does not write storage.
+   */
+  function resolveIdleSettlement(settings) {
+    const src = settings && typeof settings === 'object' ? settings : {};
+    const autoErupt = src.eruptionTrigger === 'none' && src.eruptionStyle !== 'off';
+    const pauseMs = Math.max(
+      1000,
+      Math.min(15000, Number(src.comboTimeoutMs) || DEFAULT_SETTINGS.comboTimeoutMs)
+    );
+    return {
+      autoErupt: Boolean(autoErupt),
+      timeoutMs: autoErupt ? pauseMs : IDLE_BEFORE_DRAIN_MS,
+      drainMs: autoErupt ? 0 : DRAIN_MS,
+    };
+  }
+
   function mergeSettings(stored) {
     const base = Object.assign({}, DEFAULT_SETTINGS);
     const prevVersion =
@@ -193,7 +221,14 @@
       : [];
     base.particleCount = Math.max(2, Math.min(35, Number(base.particleCount) || 4));
     base.particleSize = Math.max(2, Math.min(8, Number(base.particleSize) || 3.5));
-    base.shakeIntensity = Math.max(1, Math.min(14, Number(base.shakeIntensity) || 3));
+    // Missing intensity uses the default (1). A stored number — including the
+    // previous default of 3 — is kept. Any popup save writes the whole object,
+    // so "never touched the slider" and "chose 3" look the same in storage.
+    const shakeRaw = Number(base.shakeIntensity);
+    base.shakeIntensity = Math.max(
+      1,
+      Math.min(14, Number.isFinite(shakeRaw) ? shakeRaw : DEFAULT_SETTINGS.shakeIntensity)
+    );
     base.comboTimeoutMs = Math.max(1000, Math.min(15000, Number(base.comboTimeoutMs) || 3000));
     base.eruptionMaxDurationMs = Math.max(
       1500,
@@ -221,12 +256,15 @@
 
   ns.defaults = {
     DEFAULT_SETTINGS,
+    IDLE_BEFORE_DRAIN_MS,
+    DRAIN_MS,
     SITE_PROFILES,
     PARTICLE_PALETTES,
     normalizeHost,
     hostMatches,
     isSiteEnabled,
     getSiteProfile,
+    resolveIdleSettlement,
     mergeSettings,
   };
 })(globalThis);

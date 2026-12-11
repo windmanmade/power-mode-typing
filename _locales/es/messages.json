@@ -1,0 +1,204 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "Escribir más a gusto: corazones según tu velocidad, vibración suave, combo y volcanes a medida."
+  },
+  "popupTagline": {
+    "message": "A gusto — en cualquier idioma"
+  },
+  "toggleGlobal": {
+    "message": "Activar o desactivar los efectos"
+  },
+  "popupMax": {
+    "message": "MÁX"
+  },
+  "siteDetecting": {
+    "message": "Comprobando la pestaña…"
+  },
+  "siteUnsupported": {
+    "message": "Esta página no admite la extensión"
+  },
+  "siteUnavailable": {
+    "message": "No disponible"
+  },
+  "siteTuned": {
+    "message": "✨ listo en $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "Pausar"
+  },
+  "siteResume": {
+    "message": "Reanudar"
+  },
+  "siteAllow": {
+    "message": "Permitir"
+  },
+  "siteDeny": {
+    "message": "Quitar"
+  },
+  "sitePauseHint": {
+    "message": "Pausar los efectos en este sitio"
+  },
+  "siteResumeHint": {
+    "message": "Volver a activar los efectos en este sitio"
+  },
+  "siteAllowHint": {
+    "message": "Añadir este sitio a la lista"
+  },
+  "siteDenyHint": {
+    "message": "Quitar este sitio de la lista"
+  },
+  "removeHostTitle": {
+    "message": "Quitar $host$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "Corazones"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "Arcoíris"
+  },
+  "particleCount": {
+    "message": "Número"
+  },
+  "particleSize": {
+    "message": "Tamaño"
+  },
+  "shakeTitle": {
+    "message": "Vibración"
+  },
+  "shakeIntensity": {
+    "message": "Intensidad"
+  },
+  "shakeTarget": {
+    "message": "Objetivo"
+  },
+  "shakeSmart": {
+    "message": "Campo"
+  },
+  "shakePage": {
+    "message": "Toda la página"
+  },
+  "comboTitle": {
+    "message": "Combo"
+  },
+  "comboPosition": {
+    "message": "Posición"
+  },
+  "posTopRight": {
+    "message": "Arriba"
+  },
+  "posBottomRight": {
+    "message": "Abajo"
+  },
+  "posTopHint": {
+    "message": "Esquina superior derecha"
+  },
+  "posBottomHint": {
+    "message": "Esquina inferior derecha"
+  },
+  "eruptionLabel": {
+    "message": "Erupción"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 Volcán"
+  },
+  "eruptionOff": {
+    "message": "No"
+  },
+  "triggerLabel": {
+    "message": "Tecla"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "Enter lanza la erupción ahora. Se ignoran el Enter del IME y Shift+Enter."
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Ctrl o ⌘ + Enter lanza la erupción ahora."
+  },
+  "triggerAuto": {
+    "message": "Auto"
+  },
+  "triggerAutoHint": {
+    "message": "Sin atajo. Erupción tras unos 3 segundos sin escribir."
+  },
+  "imeLabel": {
+    "message": "Escritura"
+  },
+  "imeAll": {
+    "message": "Cada tecla"
+  },
+  "imeCommit": {
+    "message": "Al confirmar"
+  },
+  "imeAllHint": {
+    "message": "Reacciona a cada tecla, también durante la preedición del IME."
+  },
+  "imeCommitHint": {
+    "message": "Reacciona solo cuando el texto se confirma."
+  },
+  "soundLabel": {
+    "message": "Sonidos"
+  },
+  "soundOff": {
+    "message": "No"
+  },
+  "soundMechanical": {
+    "message": "Mecánico"
+  },
+  "soundSpark": {
+    "message": "Chispa"
+  },
+  "soundTypewriter": {
+    "message": "Máquina de escribir"
+  },
+  "soundVolume": {
+    "message": "Volumen"
+  },
+  "scopeLabel": {
+    "message": "Sitios"
+  },
+  "scopeAll": {
+    "message": "Todos"
+  },
+  "scopeAllow": {
+    "message": "Lista"
+  },
+  "scopeAllHint": {
+    "message": "En todos los sitios. Aún puedes pausar el actual."
+  },
+  "scopeAllowHint": {
+    "message": "Solo en los dominios que añadas abajo."
+  },
+  "hostPlaceholder": {
+    "message": "Dominio, p. ej. gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "Añadir"
+  },
+  "previewLabel": {
+    "message": "Prueba — cualquier idioma"
+  },
+  "previewPlaceholder": {
+    "message": "Escribe aquí para ver partículas y vibración…"
+  }
+}

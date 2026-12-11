@@ -1,0 +1,204 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "입력을 즐겁게: 속도에 반응하는 하트, 부드러운 흔들림, 콤보, 조절 가능한 화산 분출."
+  },
+  "popupTagline": {
+    "message": "모든 언어로 즐겁고 편안하게"
+  },
+  "toggleGlobal": {
+    "message": "효과 켜기/끄기"
+  },
+  "popupMax": {
+    "message": "최고"
+  },
+  "siteDetecting": {
+    "message": "현재 탭 확인 중…"
+  },
+  "siteUnsupported": {
+    "message": "이 페이지에서는 동작하지 않습니다"
+  },
+  "siteUnavailable": {
+    "message": "사용 불가"
+  },
+  "siteTuned": {
+    "message": "✨ $site$ 최적화",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "일시중지"
+  },
+  "siteResume": {
+    "message": "재개"
+  },
+  "siteAllow": {
+    "message": "허용"
+  },
+  "siteDeny": {
+    "message": "제외"
+  },
+  "sitePauseHint": {
+    "message": "이 사이트에서 효과를 멈춤"
+  },
+  "siteResumeHint": {
+    "message": "이 사이트에서 효과를 다시 켬"
+  },
+  "siteAllowHint": {
+    "message": "이 사이트를 허용 목록에 추가"
+  },
+  "siteDenyHint": {
+    "message": "이 사이트를 허용 목록에서 제거"
+  },
+  "removeHostTitle": {
+    "message": "$host$ 제거",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "하트 입자"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "무지개"
+  },
+  "particleCount": {
+    "message": "개수"
+  },
+  "particleSize": {
+    "message": "크기"
+  },
+  "shakeTitle": {
+    "message": "입력창 흔들림"
+  },
+  "shakeIntensity": {
+    "message": "세기"
+  },
+  "shakeTarget": {
+    "message": "대상"
+  },
+  "shakeSmart": {
+    "message": "입력창"
+  },
+  "shakePage": {
+    "message": "페이지 전체"
+  },
+  "comboTitle": {
+    "message": "콤보"
+  },
+  "comboPosition": {
+    "message": "위치"
+  },
+  "posTopRight": {
+    "message": "오른쪽 위"
+  },
+  "posBottomRight": {
+    "message": "오른쪽 아래"
+  },
+  "posTopHint": {
+    "message": "화면 오른쪽 위"
+  },
+  "posBottomHint": {
+    "message": "화면 오른쪽 아래"
+  },
+  "eruptionLabel": {
+    "message": "분출"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 화산"
+  },
+  "eruptionOff": {
+    "message": "끄기"
+  },
+  "triggerLabel": {
+    "message": "발동"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "Enter로 바로 분출합니다. IME 확정 Enter와 Shift+Enter는 무시합니다."
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Ctrl 또는 ⌘ + Enter로 바로 분출합니다."
+  },
+  "triggerAuto": {
+    "message": "자동"
+  },
+  "triggerAutoHint": {
+    "message": "단축키 없음. 약 3초 동안 입력이 없으면 자동으로 분출합니다."
+  },
+  "imeLabel": {
+    "message": "입력"
+  },
+  "imeAll": {
+    "message": "모든 키"
+  },
+  "imeCommit": {
+    "message": "확정 시"
+  },
+  "imeAllHint": {
+    "message": "IME 조합 중을 포함해 매번 반응합니다."
+  },
+  "imeCommitHint": {
+    "message": "문자가 확정될 때만 반응합니다."
+  },
+  "soundLabel": {
+    "message": "타건음"
+  },
+  "soundOff": {
+    "message": "끄기"
+  },
+  "soundMechanical": {
+    "message": "기계식"
+  },
+  "soundSpark": {
+    "message": "스파크"
+  },
+  "soundTypewriter": {
+    "message": "타자기"
+  },
+  "soundVolume": {
+    "message": "음량"
+  },
+  "scopeLabel": {
+    "message": "사이트"
+  },
+  "scopeAll": {
+    "message": "모든 사이트"
+  },
+  "scopeAllow": {
+    "message": "허용 목록"
+  },
+  "scopeAllHint": {
+    "message": "모든 사이트에서 동작합니다. 현재 사이트만 멈출 수 있습니다."
+  },
+  "scopeAllowHint": {
+    "message": "아래에 추가한 도메인에서만 동작합니다."
+  },
+  "hostPlaceholder": {
+    "message": "도메인, 예: gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "추가"
+  },
+  "previewLabel": {
+    "message": "시험 입력 (모든 언어)"
+  },
+  "previewPlaceholder": {
+    "message": "여기서 입자와 흔들림을 미리 봅니다…"
+  }
+}

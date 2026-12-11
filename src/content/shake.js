@@ -56,7 +56,8 @@
 
     trigger(targetEl, intensity, combo, aps) {
       if (!targetEl || !targetEl.isConnected) return;
-      const safeIntensity = Math.max(1, Math.min(14, Number(intensity) || 3));
+      // 1 matches DEFAULT_SETTINGS when the caller omits an intensity.
+      const safeIntensity = Math.max(1, Math.min(14, Number(intensity) || 1));
       const comboScale = 1 + Math.min(0.35, (combo || 0) / 160);
       let apsScale = 1.0;
       if (typeof aps === 'number' && Number.isFinite(aps)) {
