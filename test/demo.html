@@ -295,7 +295,7 @@
         const cfg = ctrl.getSettings();
         const idle = window.__PowerModeExt.defaults.resolveIdleSettlement(cfg);
         telemetryEl.textContent =
-          `阶段: ${st.phase} | Combo: ${st.combo} | APS: ${st.aps.toFixed(1)}/s [${st.apsTier || 'calm'}] | 上次粒子数: ${st.lastBurstCount} | 最高记录: ${st.maxCombo} | 喷发: ${cfg.eruptionStyle} (${cfg.eruptionTrigger}) | 空闲: ${idle.autoErupt ? '喷发' : '渐隐'} ${idle.timeoutMs}ms`;
+          `阶段: ${st.phase} | Combo: ${st.combo} | APS: ${st.aps.toFixed(1)}/s [${st.apsTier || 'calm'}] | 上次粒子数: ${st.lastBurstCount} | 最高记录: ${st.maxCombo} | 喷发: ${cfg.eruptionStyle} (${cfg.eruptionTrigger}) | 空闲: ${idle.autoErupt ? `喷发 ${idle.timeoutMs}ms` : `停打 ${idle.timeoutMs}ms 后倒数 ${idle.drainMs}ms`}`;
       }
 
       document.addEventListener('input', renderTelemetry, true);

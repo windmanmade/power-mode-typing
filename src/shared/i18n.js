@@ -69,22 +69,7 @@
   "hostPlaceholder": "Domain, e.g. gemini.google.com",
   "hostAdd": "Add",
   "previewLabel": "Try it — any language",
-  "previewPlaceholder": "Type here to preview particles and shake…",
-  "hudCombo": "COMBO",
-  "hudErupting": "ERUPTING",
-  "hudMax": "MAX $1",
-  "hudApsUnit": "APS",
-  "hudEruptingStatus": "Erupting",
-  "milestone10": "NICE!",
-  "milestone25": "SUPER!",
-  "milestone50": "POWER MODE!",
-  "milestone75": "ON FIRE!",
-  "milestone100": "UNSTOPPABLE!",
-  "milestone150": "DOMINATING!",
-  "milestone200": "GODLIKE!",
-  "milestone300": "LEGENDARY!",
-  "milestone500": "TRANSCENDENT!",
-  "milestoneStreak": "$1× STREAK!"
+  "previewPlaceholder": "Type here to preview particles and shake…"
 };
 
   function applySubs(template, substitutions) {

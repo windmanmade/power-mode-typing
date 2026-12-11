@@ -117,7 +117,6 @@ test('English fallback matches _locales/en when chrome.i18n is absent', () => {
     const sample = entry.placeholders ? ['Gemini'] : undefined;
     assert.equal(ns.i18n.t(key, sample), formatChrome(entry, sample), key);
   }
-  assert.equal(ns.i18n.t('hudMax', ['12']), 'MAX 12');
   assert.equal(ns.i18n.t('siteTuned', ['Claude']), '✨ Claude tuned');
 });
 
@@ -135,7 +134,7 @@ test('chrome.i18n.getMessage wins over the English fallback', () => {
     },
   });
   assert.equal(ns.i18n.t('shakeTitle'), '输入框震动');
-  assert.equal(ns.i18n.t('hudMax', ['4']), '最高 4');
+  assert.equal(ns.i18n.t('siteTuned', ['Gemini']), '✨ 已适配 Gemini');
   assert.equal(ns.i18n.t('notARealKey'), 'notARealKey');
 });
 
@@ -154,24 +153,28 @@ test('shake intensity defaults to 1 and does not overwrite a stored value', () =
   assert.equal(mergeSettings({ schemaVersion: 4, particleCount: 8 }).particleCount, 8);
 });
 
-test('idle fade is 5s unless the user chose auto-after-pause', () => {
-  const { resolveIdleSettlement, IDLE_FADE_MS, mergeSettings } = loadExtensionNs().defaults;
-  assert.equal(IDLE_FADE_MS, 5000);
+test('idle countdown is 5s plus a 3s drain unless the user chose auto-after-pause', () => {
+  const { resolveIdleSettlement, IDLE_BEFORE_DRAIN_MS, DRAIN_MS, mergeSettings } = loadExtensionNs().defaults;
+  assert.equal(IDLE_BEFORE_DRAIN_MS, 5000);
+  assert.equal(DRAIN_MS, 3000);
 
   const enter = resolveIdleSettlement(mergeSettings({ eruptionTrigger: 'enter', eruptionStyle: 'volcano' }));
   // The object is created inside the extension realm, so compare fields, not prototypes.
   assert.equal(enter.autoErupt, false);
   assert.equal(enter.timeoutMs, 5000);
+  assert.equal(enter.drainMs, 3000);
 
   const mod = resolveIdleSettlement(
     mergeSettings({ eruptionTrigger: 'mod_enter', eruptionStyle: 'volcano', comboTimeoutMs: 1500 })
   );
   assert.equal(mod.autoErupt, false);
   assert.equal(mod.timeoutMs, 5000);
+  assert.equal(mod.drainMs, 3000);
 
   const auto = resolveIdleSettlement(mergeSettings({ eruptionTrigger: 'none', eruptionStyle: 'volcano' }));
   assert.equal(auto.autoErupt, true);
   assert.equal(auto.timeoutMs, 3000);
+  assert.equal(auto.drainMs, 0);
 
   const autoFast = resolveIdleSettlement(
     mergeSettings({
@@ -187,6 +190,7 @@ test('idle fade is 5s unless the user chose auto-after-pause', () => {
   const autoButOff = resolveIdleSettlement(mergeSettings({ eruptionTrigger: 'none', eruptionStyle: 'off' }));
   assert.equal(autoButOff.autoErupt, false);
   assert.equal(autoButOff.timeoutMs, 5000);
+  assert.equal(autoButOff.drainMs, 3000);
 });
 
 function installDom() {
@@ -279,7 +283,7 @@ function bootHud(dom, chrome) {
   };
 }
 
-test('stopping without Enter fades the HUD and the next keystroke starts at 1', () => {
+test('after 5s the combo counts down for 3s, resumes mid-drain, then fades at 0', () => {
   const dom = installDom();
   const { ns, hud, anchor, erupted } = bootHud(dom);
   const settings = ns.defaults.mergeSettings({
@@ -289,30 +293,73 @@ test('stopping without Enter fades the HUD and the next keystroke starts at 1', 
     comboTimeoutMs: 1500,
   });
 
-  hud.hit(anchor, settings);
-  assert.equal(hud.getState().combo, 1);
+  for (let i = 0; i < 10; i++) hud.hit(anchor, settings);
+  assert.equal(hud.getState().combo, 10);
   assert.equal(hud.getState().phase, 'active');
-  assert.equal(hud.autoEruptOnTimeout, false);
   assert.equal(hud.timeoutMs, 5000);
-  assert.equal(hud.container.classList.contains('pm-visible'), true);
   assert.equal(hud.labelEl.textContent, 'COMBO');
+  assert.equal(hud.bestEl.textContent, 'MAX 10');
 
-  hud.expiresAt = 0;
-  hud._tickActive(dom.clock.t + 20);
-
-  assert.equal(erupted(), 0);
-  assert.equal(hud.getState().phase, 'idle');
-  assert.equal(hud.getState().combo, 0);
-  assert.equal(hud.numberEl.textContent, '1');
-  assert.equal(hud.container.classList.contains('pm-visible'), false);
-  assert.equal(hud.container.classList.contains('pm-idle-fade'), true);
-
-  hud.hit(anchor, settings);
-  assert.equal(hud.getState().combo, 1);
+  // Still inside the 5s window: the number does not move.
+  const idleDeadline = dom.clock.t + 5000;
+  hud._tickActive(idleDeadline - 100);
   assert.equal(hud.getState().phase, 'active');
+  assert.equal(hud.getState().combo, 10);
+
+  hud._tickActive(idleDeadline);
+  assert.equal(erupted(), 0);
+  assert.equal(hud.getState().phase, 'draining');
+  assert.equal(hud.getState().combo, 10);
   assert.equal(hud.container.classList.contains('pm-visible'), true);
   assert.equal(hud.container.classList.contains('pm-idle-fade'), false);
-  assert.equal(erupted(), 0);
+
+  const start = hud.drainStartedAt;
+  hud._tickDrain(start + 1500);
+  assert.equal(hud.getState().combo, 5);
+  assert.equal(hud.numberEl.textContent, '5');
+  assert.equal(hud.labelEl.textContent, 'COMBO');
+
+  hud.hit(anchor, settings);
+  assert.equal(hud.getState().phase, 'active');
+  assert.equal(hud.getState().combo, 6);
+  assert.equal(hud.container.classList.contains('pm-visible'), true);
+
+  hud.eruptNow(settings);
+  assert.equal(hud.getState().phase, 'erupting');
+  assert.equal(hud.eruptionInitial, 6);
+  assert.equal(hud.labelEl.textContent, 'ERUPTING');
+
+  const drained = bootHud(installDom());
+  const drainSettings = drained.ns.defaults.mergeSettings({
+    eruptionTrigger: 'mod_enter',
+    eruptionStyle: 'volcano',
+    comboEnabled: true,
+  });
+  for (let i = 0; i < 10; i++) drained.hud.hit(drained.anchor, drainSettings);
+  drained.hud.expiresAt = 0;
+  drained.hud._tickActive(1);
+  const drainStart = drained.hud.drainStartedAt;
+  drained.hud._tickDrain(drainStart + 1500);
+  assert.equal(drained.hud.getState().combo, 5);
+  assert.equal(drained.hud.eruptNow(drainSettings), true);
+  assert.equal(drained.hud.eruptionInitial, 5);
+
+  drained.hud._abortEruption();
+  drained.hud.phase = 'draining';
+  drained.hud.count = 4;
+  drained.hud.drainFrom = 8;
+  drained.hud.drainStartedAt = 0;
+  drained.hud._tickDrain(3000);
+  assert.equal(drained.erupted(), 0);
+  assert.equal(drained.hud.getState().phase, 'idle');
+  assert.equal(drained.hud.getState().combo, 0);
+  assert.equal(drained.hud.numberEl.textContent, '0');
+  assert.equal(drained.hud.container.classList.contains('pm-idle-fade'), true);
+
+  drained.hud.hit(drained.anchor, drainSettings);
+  assert.equal(drained.hud.getState().combo, 1);
+  assert.equal(drained.hud.getState().phase, 'active');
+  assert.equal(drained.hud.container.classList.contains('pm-visible'), true);
 });
 
 test('Enter still erupts immediately, and Auto still erupts after the pause', () => {
@@ -355,13 +402,16 @@ test('Enter still erupts immediately, and Auto still erupts after the pause', ()
   offBoot.hud.expiresAt = 0;
   offBoot.hud._tickActive(domOff.clock.t + 50);
   assert.equal(offBoot.erupted(), 0);
-  assert.equal(offBoot.hud.getState().phase, 'idle');
-  assert.equal(offBoot.hud.container.classList.contains('pm-idle-fade'), true);
+  assert.equal(offBoot.hud.getState().phase, 'draining');
+  assert.equal(offBoot.hud.container.classList.contains('pm-idle-fade'), false);
 });
 
-test('HUD strings come from chrome.i18n', () => {
+test('HUD copy stays English even when the UI locale is Chinese', () => {
   const dom = installDom();
   const zh = loadCatalog('zh_CN');
+  assert.equal(zh.hudCombo, undefined);
+  assert.equal(zh.milestone50, undefined);
+  assert.equal(zh.shakeTitle.message, '输入框震动');
   const { hud, anchor, ns } = bootHud(dom, {
     i18n: {
       getMessage(key, subs) {
@@ -371,11 +421,13 @@ test('HUD strings come from chrome.i18n', () => {
     },
   });
   const settings = ns.defaults.mergeSettings({ comboEnabled: true, eruptionTrigger: 'enter' });
-  hud.hit(anchor, settings);
-  assert.equal(hud.labelEl.textContent, '连击');
-  assert.equal(hud.bestEl.textContent, '最高 1');
+  for (let i = 0; i < 10; i++) hud.hit(anchor, settings);
+  assert.equal(hud.labelEl.textContent, 'COMBO');
+  assert.equal(hud.bestEl.textContent, 'MAX 10');
+  assert.equal(hud.calloutEl.textContent, 'NICE!');
   hud.eruptNow(settings);
-  assert.equal(hud.labelEl.textContent, '喷发中');
+  assert.equal(hud.labelEl.textContent, 'ERUPTING');
+  assert.equal(hud.apsValEl.textContent, 'Erupting');
 });
 
 test('user-facing source no longer hardcodes the old popup copy', () => {
@@ -384,5 +436,6 @@ test('user-facing source no longer hardcodes the old popup copy', () => {
   assert.equal(popup.includes('本站暂停'), false);
   assert.equal(popup.includes('专属优化'), false);
   assert.equal(combo.includes('能量喷发中'), false);
-  assert.equal(combo.includes("'ERUPTING'"), false);
+  assert.equal(combo.includes("textContent = 'ERUPTING'"), true);
+  assert.equal(combo.includes("textContent = 'COMBO'"), true);
 });

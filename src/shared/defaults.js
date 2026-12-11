@@ -164,16 +164,18 @@
     return null;
   }
 
-  // Keyboard triggers (Enter / Ctrl|Cmd+Enter) erupt only on that shortcut.
-  // If typing just stops, the HUD fades after this idle window and does not erupt.
-  const IDLE_FADE_MS = 5000;
+  // After this much silence, Enter / Ctrl(Cmd)+Enter combos stop growing and count down.
+  const IDLE_BEFORE_DRAIN_MS = 5000;
+  // The countdown itself. Reaching 0 fades the HUD. Typing during it resumes upward.
+  const DRAIN_MS = 3000;
 
   /**
    * What should happen when the user simply stops typing.
-   * - enter / mod_enter: no eruption. Fade the HUD after IDLE_FADE_MS (5s).
+   * - enter / mod_enter: no eruption. After IDLE_BEFORE_DRAIN_MS the number counts
+   *   down to 0 over DRAIN_MS, then the HUD fades. A keystroke during the drain
+   *   continues from the number still on screen.
    * - none: explicit "auto after a pause" — keep erupting at comboTimeoutMs (default 3s).
-   * - eruption style off: nothing to erupt, so always fade.
-   * Does not write storage. A stored intensity or trigger is left alone.
+   * Does not write storage.
    */
   function resolveIdleSettlement(settings) {
     const src = settings && typeof settings === 'object' ? settings : {};
@@ -184,7 +186,8 @@
     );
     return {
       autoErupt: Boolean(autoErupt),
-      timeoutMs: autoErupt ? pauseMs : IDLE_FADE_MS,
+      timeoutMs: autoErupt ? pauseMs : IDLE_BEFORE_DRAIN_MS,
+      drainMs: autoErupt ? 0 : DRAIN_MS,
     };
   }
 
@@ -253,7 +256,8 @@
 
   ns.defaults = {
     DEFAULT_SETTINGS,
-    IDLE_FADE_MS,
+    IDLE_BEFORE_DRAIN_MS,
+    DRAIN_MS,
     SITE_PROFILES,
     PARTICLE_PALETTES,
     normalizeHost,

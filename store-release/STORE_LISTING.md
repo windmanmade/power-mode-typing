@@ -36,7 +36,7 @@ Atom 风格网页打字特效：实时手速 APS 爱心粒子、输入框震动�
 • 实时手速（APS）驱动爱心粒子爆发：
   自动统计每秒按键次数（Actions Per Second），并与 Combo 同屏以紧凑小字展示。慢速敲击（≤ 1/s）仅弹出零星几颗小爱心；高速输入（≥ 5/s）触发满屏旋转爱心、拖尾光束与四角星芒；APS 显示分三档动效：[1, 4] 温柔微弹，[5, 7] 随手速逐渐激烈，[8, +∞) 达到色散动态模糊顶峰。
 • Combo 结束火山爱心能量喷发：
-  默认按 Enter 立刻结算喷发（自动跳过输入法选词回车与 Shift+Enter 换行）。如果没有按触发键，停打 5 秒后连击浮层会渐渐淡出并清零，火山不会喷发；下一次打字从 1 重新开始，浮层再淡入。若在设置里把触发方式选为「自动」，则仍在停打约 3 秒后自动喷发。也可改为只在 Ctrl/Cmd + Enter 时喷发。喷发时长随 Combo 递增，最长不超过 5 秒；喷发过程中重新打字会立刻中止并从 1 重新统计。
+  默认按 Enter 立刻结算喷发（自动跳过输入法选词回车与 Shift+Enter 换行）。如果没有按触发键，停打 5 秒后连击数字会在 3 秒内倒数到 0；这 3 秒里继续打字，就从还没减完的数字接着往上加。减到 0 后浮层再渐渐淡出，下一次打字从 1 开始。倒数过程中按下触发键，会按当时的数字喷发。若在设置里把触发方式选为「自动」，则仍在停打约 3 秒后直接喷发。也可改为只在 Ctrl/Cmd + Enter 时喷发。喷发时长随 Combo 递增，最长不超过 5 秒。右上角连击浮层始终显示英文。
 • 全语言输入法默认支持：
   默认支持英文、中文拼音/五笔、日文、韩文、Emoji 等所有语言输入，适配 macOS 与 Windows 主流输入法；并自动忽略密码框（input[type="password"]），安全无打扰。
 • 现代富文本编辑器与 Gemini 专项适配：
@@ -82,7 +82,7 @@ Bring the iconic Atom editor "activate-power-mode" typing experience to Chrome! 
 • APS-Reactive Heart Particle Bursts & Kinetic Speed HUD:
   Tracks your live Actions Per Second (APS) alongside your Combo counter. Gentle typing (≤ 1 APS) spawns delicate mini hearts, while rapid typing (≥ 5 APS) unleashes dense bursts of tumbling hearts, streaks, and stars. APS visuals scale across three tiers: gentle glow/bounce at 1–4 APS, progressively intensifying motion blur at 5–7 APS, and peak chromatic overdrive at 8+ APS.
 • Post-Combo Volcano Heart Eruption:
-  Enter settles the combo and erupts immediately (IME confirm and Shift+Enter are ignored). If you never press the trigger, the combo HUD fades out after 5 seconds of idle and the combo resets — the volcano does not erupt. The next keystroke starts at 1 and the HUD fades back in. Choose Auto if you want the old behavior: erupt after a short pause (about 3 seconds). Ctrl/Cmd+Enter is the other shortcut. Eruption length scales with the combo and is capped at 5 seconds. Resume typing mid-eruption to stop and start fresh from 1.
+  Enter settles the combo and erupts immediately (IME confirm and Shift+Enter are ignored). If you never press the trigger, the combo number counts down to 0 over 3 seconds after 5 seconds of idle. Typing during that countdown continues upward from the number still on screen. At 0 the HUD fades out, and the next keystroke starts at 1. Pressing the trigger during the countdown erupts at the current value. Choose Auto to keep erupting after a short pause (about 3 seconds) with no countdown. Ctrl/Cmd+Enter is the other shortcut. Eruption length scales with the combo and is capped at 5 seconds. The combo HUD itself stays in English.
 • All Languages Supported by Default:
   Works seamlessly with English, Chinese Pinyin/IME, Japanese, Korean, Emoji, and more. Automatically skips password fields.
 • Optimized for Modern Rich Editors & Gemini:

@@ -3,16 +3,17 @@
 
   const ns = (global.__PowerModeExt = global.__PowerModeExt || {});
 
+  // HUD copy stays English in every locale. Popup strings are translated separately.
   const MILESTONES = [
-    { count: 10, key: 'milestone10' },
-    { count: 25, key: 'milestone25' },
-    { count: 50, key: 'milestone50' },
-    { count: 75, key: 'milestone75' },
-    { count: 100, key: 'milestone100' },
-    { count: 150, key: 'milestone150' },
-    { count: 200, key: 'milestone200' },
-    { count: 300, key: 'milestone300' },
-    { count: 500, key: 'milestone500' },
+    { count: 10, text: 'NICE!' },
+    { count: 25, text: 'SUPER!' },
+    { count: 50, text: 'POWER MODE!' },
+    { count: 75, text: 'ON FIRE!' },
+    { count: 100, text: 'UNSTOPPABLE!' },
+    { count: 150, text: 'DOMINATING!' },
+    { count: 200, text: 'GODLIKE!' },
+    { count: 300, text: 'LEGENDARY!' },
+    { count: 500, text: 'TRANSCENDENT!' },
   ];
 
   // Slightly longer than the .pm-hud.pm-idle-fade opacity transition.
@@ -76,7 +77,7 @@
       this.shadowRoot = shadowRoot;
       this.callbacks = callbacks || {};
 
-      this.phase = 'idle'; // 'idle' | 'active' | 'erupting' | 'cooldown'
+      this.phase = 'idle'; // 'idle' | 'active' | 'draining' | 'erupting' | 'cooldown'
       this.count = 0;
       this.maxCombo = 0;
       this.aps = 0;
@@ -105,6 +106,8 @@
       this.calloutAnim = null;
       this.saveTimer = 0;
       this.fadeTimerId = 0;
+      this.drainFrom = 0;
+      this.drainStartedAt = 0;
       // True only for the explicit "auto after a pause" trigger. See resolveIdleSettlement.
       this.autoEruptOnTimeout = false;
 
@@ -112,10 +115,8 @@
       this._loadMaxCombo();
     }
 
-    _t(key, substitutions) {
-      const i18n = ns.i18n;
-      if (i18n && typeof i18n.t === 'function') return i18n.t(key, substitutions);
-      return key;
+    _maxLabel(value) {
+      return `MAX ${value}`;
     }
 
     _buildDOM() {
@@ -424,11 +425,11 @@
 
       this.labelEl = document.createElement('span');
       this.labelEl.className = 'pm-label';
-      this.labelEl.textContent = this._t('hudCombo');
+      this.labelEl.textContent = 'COMBO';
 
       this.bestEl = document.createElement('span');
       this.bestEl.className = 'pm-best';
-      this.bestEl.textContent = this._t('hudMax', ['0']);
+      this.bestEl.textContent = this._maxLabel(0);
 
       labelCol.appendChild(this.labelEl);
       labelCol.appendChild(this.bestEl);
@@ -444,7 +445,7 @@
       this.apsValEl.textContent = '0.0';
       this.apsUnitEl = document.createElement('span');
       this.apsUnitEl.className = 'pm-aps-unit';
-      this.apsUnitEl.textContent = this._t('hudApsUnit');
+      this.apsUnitEl.textContent = 'APS';
       this.apsRowEl.appendChild(apsDot);
       this.apsRowEl.appendChild(this.apsValEl);
       this.apsRowEl.appendChild(this.apsUnitEl);
@@ -474,7 +475,7 @@
           chrome.storage.local.get(['maxCombo'], (res) => {
             if (res && typeof res.maxCombo === 'number' && res.maxCombo > this.maxCombo) {
               this.maxCombo = res.maxCombo;
-              this.bestEl.textContent = this._t('hudMax', [String(this.maxCombo)]);
+              this.bestEl.textContent = this._maxLabel(this.maxCombo);
             }
           });
         }
@@ -524,7 +525,7 @@
       }
       const rounded = Math.max(0, aps);
       this.apsValEl.textContent = rounded.toFixed(1);
-      this.apsUnitEl.textContent = this._t('hudApsUnit');
+      this.apsUnitEl.textContent = 'APS';
       this.apsRowEl.style.color = getApsColor(rounded);
 
       const tier = getApsTier(rounded);
@@ -560,7 +561,7 @@
       }
       this.emblemWrap.classList.remove('pm-emblem-show');
       this.cardEl.classList.remove('pm-erupt-volcano');
-      this.labelEl.textContent = this._t('hudCombo');
+      this.labelEl.textContent = 'COMBO';
       this.eruptionInitial = 0;
       this.eruptionRemaining = 0;
     }
@@ -570,11 +571,16 @@
       let interruptedEruption = false;
 
       // A keystroke during the idle fade starts a fresh combo and fades the HUD back in.
+      // A keystroke during the countdown keeps the number on screen and counts up from it.
       if (this.fadeTimerId) {
         window.clearTimeout(this.fadeTimerId);
         this.fadeTimerId = 0;
       }
       this.container.classList.remove('pm-idle-fade');
+      if (this.phase === 'draining' && this.rafId) {
+        window.cancelAnimationFrame(this.rafId);
+        this.rafId = 0;
+      }
 
       // If user starts typing while energy is erupting (or cooling down),
       // immediately stop the eruption and restart combo & APS statistics from scratch!
@@ -607,12 +613,12 @@
       }
 
       const color = getTierColor(this.count);
-      this.labelEl.textContent = this._t('hudCombo');
+      this.labelEl.textContent = 'COMBO';
       this.numberEl.textContent = String(this.count);
       this.numberEl.style.color = color;
       this.barFillEl.style.background = color;
       this.barFillEl.style.transform = 'scaleX(1)';
-      this.bestEl.textContent = this._t('hudMax', [String(this.maxCombo)]);
+      this.bestEl.textContent = this._maxLabel(this.maxCombo);
       this._renderAps(this.aps);
       this.lastApsRenderAt = now;
 
@@ -727,9 +733,9 @@
     _checkMilestone() {
       const hit = MILESTONES.find((m) => m.count === this.count);
       const text = hit
-        ? this._t(hit.key)
+        ? hit.text
         : this.count > 500 && this.count % 100 === 0
-          ? this._t('milestoneStreak', [String(this.count)])
+          ? `${this.count}x STREAK!`
           : null;
       if (!text) return;
 
@@ -774,7 +780,7 @@
       if (remaining <= 0) {
         this.rafId = 0;
         // "none" is the explicit auto-after-pause choice and still erupts here.
-        // Enter / Ctrl(Cmd)+Enter only erupt from the shortcut; idle fades the HUD.
+        // Otherwise the number counts down; only the shortcut erupts.
         if (
           this.comboEnabled &&
           this.count > 0 &&
@@ -786,7 +792,7 @@
           this._renderAps(0);
           this._startEruption();
         } else if (this.comboEnabled && this.count > 0) {
-          this._fadeOutAndReset();
+          this._startDrain(now);
         } else {
           this.aps = 0;
           this.hitTimestamps.length = 0;
@@ -845,12 +851,12 @@
       }
       this.calloutEl.textContent = '';
 
-      this.labelEl.textContent = this._t('hudErupting');
+      this.labelEl.textContent = 'ERUPTING';
       this.numberEl.style.color = '#FF7B00';
       this.barFillEl.style.background =
         'linear-gradient(90deg, #FF3B5C, #FF7B00, #FFD166)';
       this.barFillEl.style.transform = 'scaleX(1)';
-      this._renderAps(0, this._t('hudEruptingStatus'));
+      this._renderAps(0, 'Erupting');
 
       const total = this.eruptionInitial;
       const maxDurationMs = Math.max(1500, this.eruptionMaxDurationMs || 5000);
@@ -942,8 +948,9 @@
           settings.comboPosition === 'bottom-right' ? 'bottom-right' : 'top-right';
         this.theme = settings.particleTheme || 'haruki';
       }
+      const canSettle = this.phase === 'active' || this.phase === 'draining';
       if (
-        this.phase !== 'active' ||
+        !canSettle ||
         !this.comboEnabled ||
         this.count <= 0 ||
         this.eruptionStyle === 'off'
@@ -961,8 +968,49 @@
       return true;
     }
 
-    // Idle end without an eruption shortcut: keep the last numbers on screen,
-    // fade the card out, and zero the combo so the next keystroke starts at 1.
+    // Count the on-screen combo down to 0. Typing in hit() cancels this and adds upward.
+    _startDrain(now) {
+      this.phase = 'draining';
+      this.drainFrom = this.count;
+      this.drainStartedAt = now;
+      this.aps = 0;
+      this.hitTimestamps.length = 0;
+      this._renderAps(0);
+      this.labelEl.textContent = 'COMBO';
+      this.barFillEl.style.background = '#FF5E6C';
+      this.barFillEl.style.transform = 'scaleX(1)';
+      this.rafId = window.requestAnimationFrame((t) => this._tickDrain(t));
+    }
+
+    _tickDrain(now) {
+      if (this.phase !== 'draining') {
+        this.rafId = 0;
+        return;
+      }
+
+      const drainMs = (ns.defaults && ns.defaults.DRAIN_MS) || 3000;
+      const elapsed = Math.max(0, now - this.drainStartedAt);
+      const progress = Math.min(1, elapsed / drainMs);
+      const next = progress >= 1 ? 0 : Math.ceil(this.drainFrom * (1 - progress));
+
+      if (next !== this.count) {
+        this.count = next;
+        this.numberEl.textContent = String(next);
+        this.numberEl.style.color = next > 0 ? getTierColor(next) : '#94A3B8';
+        this._animatePop(1.08);
+      }
+      this.barFillEl.style.transform = `scaleX(${(1 - progress).toFixed(4)})`;
+
+      if (next === 0) {
+        this.rafId = 0;
+        this._fadeOutAndReset();
+        return;
+      }
+
+      this.rafId = window.requestAnimationFrame((t) => this._tickDrain(t));
+    }
+
+    // Drain finished at 0: fade the card and clear the combo so the next key starts at 1.
     _fadeOutAndReset() {
       if (this.rafId) {
         window.cancelAnimationFrame(this.rafId);
