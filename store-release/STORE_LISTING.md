@@ -20,7 +20,7 @@
 
 **名称（Name）：**
 ```text
-Power Mode Typing
+Fun Typing
 ```
 
 **简短摘要（Summary，≤ 132 字符）：**
@@ -36,7 +36,7 @@ Atom 风格网页打字特效：实时手速 APS 爱心粒子、输入框震动�
 • 实时手速（APS）驱动爱心粒子爆发：
   自动统计每秒按键次数（Actions Per Second），并与 Combo 同屏以紧凑小字展示。慢速敲击（≤ 1/s）仅弹出零星几颗小爱心；高速输入（≥ 5/s）触发满屏旋转爱心、拖尾光束与四角星芒；APS 显示分三档动效：[1, 4] 温柔微弹，[5, 7] 随手速逐渐激烈，[8, +∞) 达到色散动态模糊顶峰。
 • Combo 结束火山爱心能量喷发：
-  停打 3 秒或按触发键即刻结算！Combo 卡片顶部会自动升起熔岩火山，持续喷射大量彩色爱心与火花直至 Combo 归零（最长不超过 5 秒，爽快不拖沓）。喷发过程中若重新开始打字，会立刻中止喷发并从 1 重新统计。
+  默认按 Enter 立刻结算喷发（自动跳过输入法选词回车与 Shift+Enter 换行）。如果没有按触发键，停打 5 秒后连击浮层会渐渐淡出并清零，火山不会喷发；下一次打字从 1 重新开始，浮层再淡入。若在设置里把触发方式选为「自动」，则仍在停打约 3 秒后自动喷发。也可改为只在 Ctrl/Cmd + Enter 时喷发。喷发时长随 Combo 递增，最长不超过 5 秒；喷发过程中重新打字会立刻中止并从 1 重新统计。
 • 全语言输入法默认支持：
   默认支持英文、中文拼音/五笔、日文、韩文、Emoji 等所有语言输入，适配 macOS 与 Windows 主流输入法；并自动忽略密码框（input[type="password"]），安全无打扰。
 • 现代富文本编辑器与 Gemini 专项适配：
@@ -48,9 +48,9 @@ Atom 风格网页打字特效：实时手速 APS 爱心粒子、输入框震动�
    - 按键喷发触发方式：
      (1) Enter 喷发（默认）：敲击 Enter 立即结算 Combo 并火山喷发（自动跳过输入法选词回车与 Shift+Enter 换行）；
      (2) Ctrl/Cmd + Enter 喷发：仅在按下 Ctrl/Cmd + Enter 时立即喷发，普通 Enter 保持正常累计；
-     (3) 不触发：键盘不触发喷发，仅等待 Combo 倒计时结束后自动喷发。
+     (3) 自动：不用快捷键，停打约 3 秒后自动喷发。
 2. 爱心粒子设置：精选 2 套配色主题（Haruki 默认 / 彩虹），支持自由调节基准数量（默认 4）与粒子大小（默认 3.5）。
-3. 震动与 Combo 浮层：支持震动强度调节（默认 3）、震动目标切换（智能输入框 / 整个页面），以及 Combo 显示位置切换（输入框附近 / 屏幕右上角）。
+3. 震动与 Combo 浮层：支持震动强度调节（新安装默认 1；已保存的强度不会被覆盖）、震动目标切换（智能输入框 / 整个页面），以及 Combo 显示位置切换（右上角 / 右下角）。界面语言跟随 Chrome。
 4. 输入法触发模式：支持「全语言实时（默认，拼音敲击过程同步触发）」或「仅上屏触发」。
 5. 合成打字音效：内置零外链 Web Audio API 音效（默认关闭，可选机械轴 / 电光音效 / 打字机及音量调节）。
 6. 生效站点范围：支持「所有网站（可一键暂停当前站点）」或「仅白名单网站（内置 gemini.google.com、chatgpt.com、claude.ai、github.com 并支持自由增删）」。
@@ -66,7 +66,7 @@ Atom 风格网页打字特效：实时手速 APS 爱心粒子、输入框震动�
 
 **Name:**
 ```text
-Power Mode Typing
+Fun Typing
 ```
 
 **Summary (≤ 132 chars):**
@@ -82,7 +82,7 @@ Bring the iconic Atom editor "activate-power-mode" typing experience to Chrome! 
 • APS-Reactive Heart Particle Bursts & Kinetic Speed HUD:
   Tracks your live Actions Per Second (APS) alongside your Combo counter. Gentle typing (≤ 1 APS) spawns delicate mini hearts, while rapid typing (≥ 5 APS) unleashes dense bursts of tumbling hearts, streaks, and stars. APS visuals scale across three tiers: gentle glow/bounce at 1–4 APS, progressively intensifying motion blur at 5–7 APS, and peak chromatic overdrive at 8+ APS.
 • Post-Combo Volcano Heart Eruption:
-  Settles automatically after a 3s pause or instantly on Enter (customizable). A glowing Volcano rises atop the Combo HUD and erupts hearts until your combo drains to zero (capped at 5s max so it always feels punchy). Resume typing mid-eruption to immediately stop and start fresh from 1.
+  Enter settles the combo and erupts immediately (IME confirm and Shift+Enter are ignored). If you never press the trigger, the combo HUD fades out after 5 seconds of idle and the combo resets — the volcano does not erupt. The next keystroke starts at 1 and the HUD fades back in. Choose Auto if you want the old behavior: erupt after a short pause (about 3 seconds). Ctrl/Cmd+Enter is the other shortcut. Eruption length scales with the combo and is capped at 5 seconds. Resume typing mid-eruption to stop and start fresh from 1.
 • All Languages Supported by Default:
   Works seamlessly with English, Chinese Pinyin/IME, Japanese, Korean, Emoji, and more. Automatically skips password fields.
 • Optimized for Modern Rich Editors & Gemini:
@@ -94,9 +94,9 @@ Bring the iconic Atom editor "activate-power-mode" typing experience to Chrome! 
    - Keyboard Eruption Trigger:
      (1) Enter (default): Press Enter to immediately settle your Combo and erupt (safely ignores IME confirmation Enter and Shift+Enter newlines);
      (2) Ctrl/Cmd + Enter: Only erupt immediately on Ctrl/Cmd + Enter;
-     (3) Off (Timeout Only): Keyboard never triggers eruption — only erupts after the Combo timer expires.
+     (3) Auto: No keyboard shortcut. Erupts after about 3 seconds without typing.
 2. Heart Particle Controls: Toggle on/off, adjust base count (default 4) & size (default 3.5), and switch between Haruki (default) and Rainbow palettes.
-3. Shake & Combo HUD: Adjust shake intensity (default 3), switch between Smart Input Container or Whole Page shake, and position the Combo HUD near the input or at the top-right corner.
+3. Shake & Combo HUD: Adjust shake intensity (default 1 on new installs; a value you already saved is kept), switch between Smart Input Container or Whole Page shake, and place the Combo HUD at the top-right or bottom-right. The popup follows your Chrome language.
 4. IME Mode: Trigger on every keystroke across all languages (default) or on text commit only.
 5. Built-in Synthesized Sound: Optional Web Audio typing sounds (Off by default; Mechanical, Spark, Typewriter + volume slider).
 6. Site Scope: Run on All Websites (with 1-click pause per site) or Allowlist Only (customizable domain list).

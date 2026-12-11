@@ -1,0 +1,259 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "Tippen macht Spaß und entspannt: Herzen nach Tempo, sanftes Wackeln, Combo und einstellbare Vulkane."
+  },
+  "popupTagline": {
+    "message": "Entspannt tippen — jede Sprache"
+  },
+  "toggleGlobal": {
+    "message": "Effekte ein- oder ausschalten"
+  },
+  "popupMax": {
+    "message": "MAX"
+  },
+  "siteDetecting": {
+    "message": "Tab wird geprüft…"
+  },
+  "siteUnsupported": {
+    "message": "Diese Seite unterstützt die Erweiterung nicht"
+  },
+  "siteUnavailable": {
+    "message": "Nicht verfügbar"
+  },
+  "siteTuned": {
+    "message": "✨ Passt zu $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "Pausieren"
+  },
+  "siteResume": {
+    "message": "Weiter"
+  },
+  "siteAllow": {
+    "message": "Erlauben"
+  },
+  "siteDeny": {
+    "message": "Entfernen"
+  },
+  "sitePauseHint": {
+    "message": "Effekte auf dieser Seite pausieren"
+  },
+  "siteResumeHint": {
+    "message": "Effekte auf dieser Seite wieder einschalten"
+  },
+  "siteAllowHint": {
+    "message": "Diese Seite zur Freigabeliste hinzufügen"
+  },
+  "siteDenyHint": {
+    "message": "Diese Seite von der Freigabeliste nehmen"
+  },
+  "removeHostTitle": {
+    "message": "$host$ entfernen",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "Herzpartikel"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "Regenbogen"
+  },
+  "particleCount": {
+    "message": "Anzahl"
+  },
+  "particleSize": {
+    "message": "Größe"
+  },
+  "shakeTitle": {
+    "message": "Wackeln"
+  },
+  "shakeIntensity": {
+    "message": "Stärke"
+  },
+  "shakeTarget": {
+    "message": "Ziel"
+  },
+  "shakeSmart": {
+    "message": "Eingabefeld"
+  },
+  "shakePage": {
+    "message": "Ganze Seite"
+  },
+  "comboTitle": {
+    "message": "Combo"
+  },
+  "comboPosition": {
+    "message": "Position"
+  },
+  "posTopRight": {
+    "message": "Oben rechts"
+  },
+  "posBottomRight": {
+    "message": "Unten rechts"
+  },
+  "posTopHint": {
+    "message": "Ecke oben rechts"
+  },
+  "posBottomHint": {
+    "message": "Ecke unten rechts"
+  },
+  "eruptionLabel": {
+    "message": "Ausbruch"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 Vulkan"
+  },
+  "eruptionOff": {
+    "message": "Aus"
+  },
+  "triggerLabel": {
+    "message": "Auslöser"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "Enter löst jetzt die Eruption aus. IME-Enter und Umschalt+Enter zählen nicht."
+  },
+  "triggerMod": {
+    "message": "Strg/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Strg oder ⌘ + Enter löst jetzt die Eruption aus."
+  },
+  "triggerAuto": {
+    "message": "Auto"
+  },
+  "triggerAutoHint": {
+    "message": "Kein Kürzel. Eruption nach etwa 3 Sekunden ohne Tippen."
+  },
+  "imeLabel": {
+    "message": "Eingabe"
+  },
+  "imeAll": {
+    "message": "Jede Taste"
+  },
+  "imeCommit": {
+    "message": "Fertig"
+  },
+  "imeAllHint": {
+    "message": "Reagiert auf jeden Anschlag, auch während der IME-Eingabe."
+  },
+  "imeCommitHint": {
+    "message": "Reagiert nur, wenn der Text übernommen wurde."
+  },
+  "soundLabel": {
+    "message": "Töne"
+  },
+  "soundOff": {
+    "message": "Aus"
+  },
+  "soundMechanical": {
+    "message": "Mechanisch"
+  },
+  "soundSpark": {
+    "message": "Funke"
+  },
+  "soundTypewriter": {
+    "message": "Schreibmaschine"
+  },
+  "soundVolume": {
+    "message": "Lautstärke"
+  },
+  "scopeLabel": {
+    "message": "Seiten"
+  },
+  "scopeAll": {
+    "message": "Alle Seiten"
+  },
+  "scopeAllow": {
+    "message": "Freigabe"
+  },
+  "scopeAllHint": {
+    "message": "Auf allen Seiten. Die aktuelle Seite kann einzeln pausiert werden."
+  },
+  "scopeAllowHint": {
+    "message": "Nur auf den Domains in der Liste unten."
+  },
+  "hostPlaceholder": {
+    "message": "Domain, z. B. gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "Hinzufügen"
+  },
+  "previewLabel": {
+    "message": "Ausprobieren — jede Sprache"
+  },
+  "previewPlaceholder": {
+    "message": "Hier tippen und Partikel sowie Wackeln ansehen…"
+  },
+  "hudCombo": {
+    "message": "COMBO"
+  },
+  "hudErupting": {
+    "message": "AUSBRUCH"
+  },
+  "hudMax": {
+    "message": "MAX $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hudApsUnit": {
+    "message": "APS"
+  },
+  "hudEruptingStatus": {
+    "message": "Ausbruch"
+  },
+  "milestone10": {
+    "message": "STARK!"
+  },
+  "milestone25": {
+    "message": "SUPER!"
+  },
+  "milestone50": {
+    "message": "POWER-MODUS!"
+  },
+  "milestone75": {
+    "message": "IN FLAMMEN!"
+  },
+  "milestone100": {
+    "message": "UNAUFHALTSAM!"
+  },
+  "milestone150": {
+    "message": "DOMINANZ!"
+  },
+  "milestone200": {
+    "message": "GÖTTLICH!"
+  },
+  "milestone300": {
+    "message": "LEGENDÄR!"
+  },
+  "milestone500": {
+    "message": "JENSEITS!"
+  },
+  "milestoneStreak": {
+    "message": "$count$× SERIE!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

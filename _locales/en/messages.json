@@ -1,0 +1,264 @@
+{
+  "extName": {
+    "message": "Fun Typing",
+    "description": "Toolbar name and default store name. Keep it short. Change only this message to rename the extension. Another listing already uses this name."
+  },
+  "extDescription": {
+    "message": "Make browser typing fun & relaxing: speed-reactive heart particles, gentle shake, combo counter & customizable volcano eruptions.",
+    "description": "Shown on chrome://extensions. 132 characters maximum."
+  },
+  "popupTagline": {
+    "message": "Fun, relaxed typing — any language"
+  },
+  "toggleGlobal": {
+    "message": "Turn effects on or off"
+  },
+  "popupMax": {
+    "message": "MAX"
+  },
+  "siteDetecting": {
+    "message": "Checking this tab…"
+  },
+  "siteUnsupported": {
+    "message": "This page can’t run the extension"
+  },
+  "siteUnavailable": {
+    "message": "Unavailable"
+  },
+  "siteTuned": {
+    "message": "✨ $site$ tuned",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "Pause site"
+  },
+  "siteResume": {
+    "message": "Resume"
+  },
+  "siteAllow": {
+    "message": "Allow site"
+  },
+  "siteDeny": {
+    "message": "Remove"
+  },
+  "sitePauseHint": {
+    "message": "Pause effects on this site"
+  },
+  "siteResumeHint": {
+    "message": "Turn effects back on for this site"
+  },
+  "siteAllowHint": {
+    "message": "Add this site to the allowlist"
+  },
+  "siteDenyHint": {
+    "message": "Remove this site from the allowlist"
+  },
+  "removeHostTitle": {
+    "message": "Remove $host$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "Heart particles"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "Rainbow"
+  },
+  "particleCount": {
+    "message": "Count"
+  },
+  "particleSize": {
+    "message": "Size"
+  },
+  "shakeTitle": {
+    "message": "Input shake"
+  },
+  "shakeIntensity": {
+    "message": "Intensity",
+    "description": "Slider label. The stored default for new installs is 1."
+  },
+  "shakeTarget": {
+    "message": "Target"
+  },
+  "shakeSmart": {
+    "message": "Input box"
+  },
+  "shakePage": {
+    "message": "Whole page"
+  },
+  "comboTitle": {
+    "message": "Combo"
+  },
+  "comboPosition": {
+    "message": "Position"
+  },
+  "posTopRight": {
+    "message": "Top right"
+  },
+  "posBottomRight": {
+    "message": "Bottom right"
+  },
+  "posTopHint": {
+    "message": "Top-right corner"
+  },
+  "posBottomHint": {
+    "message": "Bottom-right corner"
+  },
+  "eruptionLabel": {
+    "message": "Eruption"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 Volcano"
+  },
+  "eruptionOff": {
+    "message": "Off"
+  },
+  "triggerLabel": {
+    "message": "Trigger"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "Press Enter to erupt now. IME confirm and Shift+Enter are ignored."
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Press Ctrl or ⌘ + Enter to erupt now."
+  },
+  "triggerAuto": {
+    "message": "Auto",
+    "description": "Label for eruptionTrigger \"none\": no keyboard shortcut; erupt after the short pause (about 3s)."
+  },
+  "triggerAutoHint": {
+    "message": "No shortcut. Erupts after about 3 seconds without typing."
+  },
+  "imeLabel": {
+    "message": "Typing"
+  },
+  "imeAll": {
+    "message": "Every key"
+  },
+  "imeCommit": {
+    "message": "On commit"
+  },
+  "imeAllHint": {
+    "message": "React to every keystroke, including IME preedit."
+  },
+  "imeCommitHint": {
+    "message": "React only when composed text is committed."
+  },
+  "soundLabel": {
+    "message": "Sounds"
+  },
+  "soundOff": {
+    "message": "Off"
+  },
+  "soundMechanical": {
+    "message": "Mechanical"
+  },
+  "soundSpark": {
+    "message": "Spark"
+  },
+  "soundTypewriter": {
+    "message": "Typewriter"
+  },
+  "soundVolume": {
+    "message": "Volume"
+  },
+  "scopeLabel": {
+    "message": "Sites"
+  },
+  "scopeAll": {
+    "message": "All sites"
+  },
+  "scopeAllow": {
+    "message": "Allowlist"
+  },
+  "scopeAllHint": {
+    "message": "Run on every site. You can still pause the current one."
+  },
+  "scopeAllowHint": {
+    "message": "Run only on the domains you add below."
+  },
+  "hostPlaceholder": {
+    "message": "Domain, e.g. gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "Add"
+  },
+  "previewLabel": {
+    "message": "Try it — any language"
+  },
+  "previewPlaceholder": {
+    "message": "Type here to preview particles and shake…"
+  },
+  "hudCombo": {
+    "message": "COMBO"
+  },
+  "hudErupting": {
+    "message": "ERUPTING"
+  },
+  "hudMax": {
+    "message": "MAX $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hudApsUnit": {
+    "message": "APS",
+    "description": "Actions per second. Leave as APS unless a short local unit is clearer."
+  },
+  "hudEruptingStatus": {
+    "message": "Erupting"
+  },
+  "milestone10": {
+    "message": "NICE!"
+  },
+  "milestone25": {
+    "message": "SUPER!"
+  },
+  "milestone50": {
+    "message": "POWER MODE!"
+  },
+  "milestone75": {
+    "message": "ON FIRE!"
+  },
+  "milestone100": {
+    "message": "UNSTOPPABLE!"
+  },
+  "milestone150": {
+    "message": "DOMINATING!"
+  },
+  "milestone200": {
+    "message": "GODLIKE!"
+  },
+  "milestone300": {
+    "message": "LEGENDARY!"
+  },
+  "milestone500": {
+    "message": "TRANSCENDENT!"
+  },
+  "milestoneStreak": {
+    "message": "$count$× STREAK!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

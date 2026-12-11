@@ -1,0 +1,259 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "入力を楽しく：速度に反応するハート、やさしい揺れ、コンボ、調節できる火山噴火。"
+  },
+  "popupTagline": {
+    "message": "どの言語でも、楽しくリラックス"
+  },
+  "toggleGlobal": {
+    "message": "エフェクトのオン／オフ"
+  },
+  "popupMax": {
+    "message": "最高"
+  },
+  "siteDetecting": {
+    "message": "タブを確認しています…"
+  },
+  "siteUnsupported": {
+    "message": "このページでは動作しません"
+  },
+  "siteUnavailable": {
+    "message": "不可"
+  },
+  "siteTuned": {
+    "message": "✨ $site$ 向け",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "一時停止"
+  },
+  "siteResume": {
+    "message": "再開"
+  },
+  "siteAllow": {
+    "message": "許可する"
+  },
+  "siteDeny": {
+    "message": "外す"
+  },
+  "sitePauseHint": {
+    "message": "このサイトでは効果を止める"
+  },
+  "siteResumeHint": {
+    "message": "このサイトで効果を戻す"
+  },
+  "siteAllowHint": {
+    "message": "このサイトを許可リストに加える"
+  },
+  "siteDenyHint": {
+    "message": "このサイトを許可リストから外す"
+  },
+  "removeHostTitle": {
+    "message": "$host$ を削除",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "ハート粒子"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "レインボー"
+  },
+  "particleCount": {
+    "message": "数"
+  },
+  "particleSize": {
+    "message": "サイズ"
+  },
+  "shakeTitle": {
+    "message": "入力欄の揺れ"
+  },
+  "shakeIntensity": {
+    "message": "強さ"
+  },
+  "shakeTarget": {
+    "message": "対象"
+  },
+  "shakeSmart": {
+    "message": "入力欄"
+  },
+  "shakePage": {
+    "message": "ページ全体"
+  },
+  "comboTitle": {
+    "message": "コンボ"
+  },
+  "comboPosition": {
+    "message": "位置"
+  },
+  "posTopRight": {
+    "message": "右上"
+  },
+  "posBottomRight": {
+    "message": "右下"
+  },
+  "posTopHint": {
+    "message": "画面の右上"
+  },
+  "posBottomHint": {
+    "message": "画面の右下"
+  },
+  "eruptionLabel": {
+    "message": "噴火"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 火山"
+  },
+  "eruptionOff": {
+    "message": "オフ"
+  },
+  "triggerLabel": {
+    "message": "きっかけ"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "Enter で今すぐ噴火。変換確定の Enter と Shift+Enter は無視します。"
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Ctrl または ⌘ + Enter で今すぐ噴火。"
+  },
+  "triggerAuto": {
+    "message": "自動"
+  },
+  "triggerAutoHint": {
+    "message": "ショートカットなし。約 3 秒入力がないと自動で噴火します。"
+  },
+  "imeLabel": {
+    "message": "入力"
+  },
+  "imeAll": {
+    "message": "毎回"
+  },
+  "imeCommit": {
+    "message": "確定時"
+  },
+  "imeAllHint": {
+    "message": "変換中の打鍵も含め、毎回反応します。"
+  },
+  "imeCommitHint": {
+    "message": "文字が確定したときだけ反応します。"
+  },
+  "soundLabel": {
+    "message": "効果音"
+  },
+  "soundOff": {
+    "message": "オフ"
+  },
+  "soundMechanical": {
+    "message": "メカニカル"
+  },
+  "soundSpark": {
+    "message": "スパーク"
+  },
+  "soundTypewriter": {
+    "message": "タイプライター"
+  },
+  "soundVolume": {
+    "message": "音量"
+  },
+  "scopeLabel": {
+    "message": "サイト"
+  },
+  "scopeAll": {
+    "message": "すべて"
+  },
+  "scopeAllow": {
+    "message": "許可リスト"
+  },
+  "scopeAllHint": {
+    "message": "すべてのサイトで動作します。今のサイトだけ止めることもできます。"
+  },
+  "scopeAllowHint": {
+    "message": "下に追加したドメインだけで動作します。"
+  },
+  "hostPlaceholder": {
+    "message": "ドメイン（例 gemini.google.com）"
+  },
+  "hostAdd": {
+    "message": "追加"
+  },
+  "previewLabel": {
+    "message": "ためし打ち（言語は何でも）"
+  },
+  "previewPlaceholder": {
+    "message": "ここで粒子と揺れをプレビュー…"
+  },
+  "hudCombo": {
+    "message": "コンボ"
+  },
+  "hudErupting": {
+    "message": "噴火中"
+  },
+  "hudMax": {
+    "message": "最高 $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hudApsUnit": {
+    "message": "APS"
+  },
+  "hudEruptingStatus": {
+    "message": "噴火中"
+  },
+  "milestone10": {
+    "message": "ナイス！"
+  },
+  "milestone25": {
+    "message": "スーパー！"
+  },
+  "milestone50": {
+    "message": "パワー全開！"
+  },
+  "milestone75": {
+    "message": "ファイア！"
+  },
+  "milestone100": {
+    "message": "止まらない！"
+  },
+  "milestone150": {
+    "message": "圧倒的！"
+  },
+  "milestone200": {
+    "message": "神がかってる！"
+  },
+  "milestone300": {
+    "message": "レジェンド！"
+  },
+  "milestone500": {
+    "message": "超越！"
+  },
+  "milestoneStreak": {
+    "message": "$count$ 連続！",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

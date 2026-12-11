@@ -13,9 +13,10 @@
 - **经典 Power Mode 套件 + APS 动态爆发 + 爱心火山喷发**：
   - **实时 APS（Actions Per Second）**：与 Combo 组合以小字同屏展示；打字速度 `≤ 1/s` 时只弹出零星几颗小爱心，`≥ 5/s` 释放大量爱心、光束与星芒；APS 动效分三档：`[1, 4]` 柔和微弹、`[5, 7]` 随数值渐进激烈、`[8, +∞)` 顶峰色散残影。
   - **高帧率 Canvas 爱心粒子系统**（适配 macOS Retina 与 120Hz ProMotion，精选 `Haruki` 与 `彩虹` 2 套配色；`Haruki` 在 `APS ≥ 3` 时自动点亮红/粉/紫/黄/金鲜艳色；默认基准数量 `4`、大小 `3.5`）
-  - **阻尼式输入框/页面震动**（默认强度 `3`，随手速动态调节力度，结束后彻底还原 `transform`）
-  - **Combo 结束火山爱心能量喷发**：Combo 停打 `3s` 自动结算，默认按 `Enter` 立即结算喷发（跳过中文输入法选词与 `Shift+Enter` 换行），也可切换 `Ctrl/Cmd + Enter` 或「不触发」；火山喷发时长随 Combo 递增且严格封顶 `5s`，喷发途中重新打字即刻打断并从 1 重新统计。
+  - **阻尼式输入框/页面震动**（新安装默认强度 `1`，随手速动态调节力度，结束后彻底还原 `transform`；已经保存过的强度不会被改写）
+  - **Combo 结束火山爱心能量喷发**：默认按 `Enter` 立即结算喷发（跳过输入法选词与 `Shift+Enter` 换行），也可改为 `Ctrl/Cmd + Enter`。若停打 **5 秒**仍没有按下所选触发键，火山**不会**喷发，连击浮层渐隐并清零，下一次打字从 1 开始、浮层再淡入。设置里的「自动」会保留原来的停顿喷发（默认约 **3 秒**，存储值仍是 `none`）。火山喷发时长随 Combo 递增且严格封顶 `5s`，喷发途中重新打字即刻打断并从 1 重新统计。
   - **零外链 Web Audio API 合成打字音效**（机械轴 / 电光 / 打字机，可在弹窗开启）
+- **界面语言跟随 Chrome**：使用 `_locales/<lang>/messages.json`。默认英语，并提供简体中文、繁体中文、日语、韩语、西班牙语、巴西葡萄牙语、法语、德语。扩展名只写在各语言的 `extName` 里（目前都是 `Fun Typing`）。
 - **灵活作用域**：默认全站开启，可在弹窗一键“本站暂停”或切换为“仅白名单网站”模式（内置 `gemini.google.com` 等常用站点）。
 
 ## 安装方法（无需构建，直接加载）
@@ -35,7 +36,8 @@ power-mode-extension/
 ├── icons/                   # 16 / 48 / 128px 扩展图标
 ├── src/
 │   ├── shared/
-│   │   └── defaults.js      # 默认配置、站点适配规则、调色板
+│   │   ├── defaults.js      # 默认配置、站点适配规则、调色板、空闲结算
+│   │   └── i18n.js          # chrome.i18n.getMessage，以及本地演示页的英文回退
 │   ├── content/
 │   │   ├── caret.js         # 光标坐标测算 (contenteditable + Mirror Div)
 │   │   ├── particles.js     # 高 DPI Canvas 粒子系统
@@ -47,6 +49,18 @@ power-mode-extension/
 │       ├── popup.html       # 控制面板与实时试打框
 │       ├── popup.css
 │       └── popup.js
+├── _locales/                # Chrome i18n：en（默认）以及 zh_CN、zh_TW、ja、ko、es、pt_BR、fr、de
 └── test/
-    └── demo.html            # 本地交互测试页（含 Gemini 仿真输入框）
+    ├── demo.html            # 本地交互测试页（含 Gemini 仿真输入框）
+    └── settings-and-i18n.test.mjs
 ```
+
+## 更新日志
+
+### 1.1.0
+
+- 设置页、连击浮层和扩展名称/简介改为 Chrome 标准 i18n（`default_locale: en`，`__MSG_extName__` / `chrome.i18n.getMessage`）。英语是默认语言；另外提供 zh_CN、zh_TW、ja、ko、es、pt_BR、fr、de。商店可以按这些 locale 添加各语言商品详情。扩展名集中在 `extName`，目前每种语言都是 `Fun Typing`。
+- 输入框震动强度的默认值改为 `1`。只影响从未把该值写入 `chrome.storage` 的安装；已经存过的数字（包括以前的默认值 3）保持不变。
+- 连击：Enter / Ctrl(⌘)+Enter 仍会立刻喷发。若只是停打，5 秒后连击浮层渐隐并重置，不喷发。若触发方式选的是「自动」（`eruptionTrigger: "none"`），仍在 `comboTimeoutMs`（默认 3 秒）后喷发。
+
+本地检查：`node --test test/settings-and-i18n.test.mjs`

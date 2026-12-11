@@ -1,0 +1,259 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "Digitar fica mais leve: corações conforme o ritmo, tremor suave, combo e vulcões ajustáveis."
+  },
+  "popupTagline": {
+    "message": "Leve e divertido — qualquer idioma"
+  },
+  "toggleGlobal": {
+    "message": "Ligar ou desligar os efeitos"
+  },
+  "popupMax": {
+    "message": "MÁX"
+  },
+  "siteDetecting": {
+    "message": "Verificando a aba…"
+  },
+  "siteUnsupported": {
+    "message": "Esta página não pode rodar a extensão"
+  },
+  "siteUnavailable": {
+    "message": "Indisponível"
+  },
+  "siteTuned": {
+    "message": "✨ pronto em $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "Pausar"
+  },
+  "siteResume": {
+    "message": "Retomar"
+  },
+  "siteAllow": {
+    "message": "Permitir"
+  },
+  "siteDeny": {
+    "message": "Remover"
+  },
+  "sitePauseHint": {
+    "message": "Pausar os efeitos neste site"
+  },
+  "siteResumeHint": {
+    "message": "Ligar de novo os efeitos neste site"
+  },
+  "siteAllowHint": {
+    "message": "Adicionar este site à lista"
+  },
+  "siteDenyHint": {
+    "message": "Remover este site da lista"
+  },
+  "removeHostTitle": {
+    "message": "Remover $host$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "Corações"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "Arco-íris"
+  },
+  "particleCount": {
+    "message": "Número"
+  },
+  "particleSize": {
+    "message": "Tamanho"
+  },
+  "shakeTitle": {
+    "message": "Tremor"
+  },
+  "shakeIntensity": {
+    "message": "Intensidade"
+  },
+  "shakeTarget": {
+    "message": "Alvo"
+  },
+  "shakeSmart": {
+    "message": "Campo"
+  },
+  "shakePage": {
+    "message": "A página toda"
+  },
+  "comboTitle": {
+    "message": "Combo"
+  },
+  "comboPosition": {
+    "message": "Posição"
+  },
+  "posTopRight": {
+    "message": "Em cima"
+  },
+  "posBottomRight": {
+    "message": "Embaixo"
+  },
+  "posTopHint": {
+    "message": "Canto superior direito"
+  },
+  "posBottomHint": {
+    "message": "Canto inferior direito"
+  },
+  "eruptionLabel": {
+    "message": "Erupção"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 Vulcão"
+  },
+  "eruptionOff": {
+    "message": "Não"
+  },
+  "triggerLabel": {
+    "message": "Tecla"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "Enter dispara a erupção agora. O Enter do IME e Shift+Enter são ignorados."
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "Ctrl ou ⌘ + Enter dispara a erupção agora."
+  },
+  "triggerAuto": {
+    "message": "Auto"
+  },
+  "triggerAutoHint": {
+    "message": "Sem atalho. Erupção após cerca de 3 segundos sem digitar."
+  },
+  "imeLabel": {
+    "message": "Digitação"
+  },
+  "imeAll": {
+    "message": "Cada tecla"
+  },
+  "imeCommit": {
+    "message": "Ao confirmar"
+  },
+  "imeAllHint": {
+    "message": "Reage a cada tecla, inclusive na pré-edição do IME."
+  },
+  "imeCommitHint": {
+    "message": "Reage só quando o texto é confirmado."
+  },
+  "soundLabel": {
+    "message": "Sons"
+  },
+  "soundOff": {
+    "message": "Não"
+  },
+  "soundMechanical": {
+    "message": "Mecânico"
+  },
+  "soundSpark": {
+    "message": "Faísca"
+  },
+  "soundTypewriter": {
+    "message": "Máquina de escrever"
+  },
+  "soundVolume": {
+    "message": "Volume"
+  },
+  "scopeLabel": {
+    "message": "Sites"
+  },
+  "scopeAll": {
+    "message": "Todos"
+  },
+  "scopeAllow": {
+    "message": "Lista"
+  },
+  "scopeAllHint": {
+    "message": "Em todos os sites. O site atual ainda pode ser pausado."
+  },
+  "scopeAllowHint": {
+    "message": "Só nos domínios adicionados abaixo."
+  },
+  "hostPlaceholder": {
+    "message": "Domínio, ex.: gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "Incluir"
+  },
+  "previewLabel": {
+    "message": "Teste — qualquer idioma"
+  },
+  "previewPlaceholder": {
+    "message": "Digite aqui para ver partículas e o tremor…"
+  },
+  "hudCombo": {
+    "message": "COMBO"
+  },
+  "hudErupting": {
+    "message": "ERUPÇÃO"
+  },
+  "hudMax": {
+    "message": "MÁX $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hudApsUnit": {
+    "message": "APS"
+  },
+  "hudEruptingStatus": {
+    "message": "Erupção"
+  },
+  "milestone10": {
+    "message": "BOA!"
+  },
+  "milestone25": {
+    "message": "SUPER!"
+  },
+  "milestone50": {
+    "message": "MODO POWER!"
+  },
+  "milestone75": {
+    "message": "PEGANDO FOGO!"
+  },
+  "milestone100": {
+    "message": "IMPARÁVEL!"
+  },
+  "milestone150": {
+    "message": "DOMINANDO!"
+  },
+  "milestone200": {
+    "message": "DIVINO!"
+  },
+  "milestone300": {
+    "message": "LENDÁRIO!"
+  },
+  "milestone500": {
+    "message": "TRANSCENDENTE!"
+  },
+  "milestoneStreak": {
+    "message": "SEQUÊNCIA ×$count$!",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -11,8 +11,11 @@
     mergeSettings,
   } = ns.defaults;
 
+  const t = ns.i18n.t;
+
   let settings = mergeSettings(DEFAULT_SETTINGS);
-  let activeTabHost = '';
+  // null until the active tab is known, so we don't flash "unsupported".
+  let activeTabHost = null;
 
   const els = {
     toggleEnabled: document.getElementById('toggle-enabled'),
@@ -72,22 +75,39 @@
   }
 
   function renderSiteCard() {
-    if (!activeTabHost) {
-      els.siteHost.textContent = '浏览器内置页（不支持注入）';
+    if (activeTabHost === null) {
+      els.siteHost.textContent = t('siteDetecting');
+      els.siteHost.title = t('siteDetecting');
+      els.siteHost.classList.add('site-host-wrap');
       els.siteStatusDot.classList.remove('active');
       els.siteProfileBadge.classList.add('hidden');
       els.btnToggleSite.disabled = true;
-      els.btnToggleSite.textContent = '不可用';
+      els.btnToggleSite.textContent = '…';
+      els.btnToggleSite.title = t('siteDetecting');
+      return;
+    }
+
+    if (!activeTabHost) {
+      els.siteHost.textContent = t('siteUnsupported');
+      els.siteHost.title = t('siteUnsupported');
+      els.siteHost.classList.add('site-host-wrap');
+      els.siteStatusDot.classList.remove('active');
+      els.siteProfileBadge.classList.add('hidden');
+      els.btnToggleSite.disabled = true;
+      els.btnToggleSite.textContent = t('siteUnavailable');
+      els.btnToggleSite.title = t('siteUnsupported');
       return;
     }
 
     els.siteHost.textContent = activeTabHost;
+    els.siteHost.title = activeTabHost;
+    els.siteHost.classList.remove('site-host-wrap');
     const active = isSiteEnabled(settings, activeTabHost);
     els.siteStatusDot.classList.toggle('active', active);
 
     const profile = getSiteProfile(activeTabHost);
     if (profile) {
-      els.siteProfileBadge.textContent = `✨ ${profile.name} 专属优化`;
+      els.siteProfileBadge.textContent = t('siteTuned', [profile.name]);
       els.siteProfileBadge.classList.remove('hidden');
     } else {
       els.siteProfileBadge.classList.add('hidden');
@@ -96,9 +116,11 @@
     els.btnToggleSite.disabled = !settings.enabled;
     if (settings.siteScope === 'allowlist') {
       const inList = settings.allowedHosts.some((h) => hostMatches(activeTabHost, h));
-      els.btnToggleSite.textContent = inList ? '移出白名单' : '加入白名单';
+      els.btnToggleSite.textContent = inList ? t('siteDeny') : t('siteAllow');
+      els.btnToggleSite.title = inList ? t('siteDenyHint') : t('siteAllowHint');
     } else {
-      els.btnToggleSite.textContent = active ? '本站暂停' : '本站恢复';
+      els.btnToggleSite.textContent = active ? t('sitePause') : t('siteResume');
+      els.btnToggleSite.title = active ? t('sitePauseHint') : t('siteResumeHint');
     }
   }
 
@@ -116,7 +138,8 @@
       const rmBtn = document.createElement('button');
       rmBtn.type = 'button';
       rmBtn.textContent = '×';
-      rmBtn.title = `移除 ${host}`;
+      rmBtn.title = t('removeHostTitle', [host]);
+      rmBtn.setAttribute('aria-label', t('removeHostTitle', [host]));
       rmBtn.addEventListener('click', () => {
         saveSettings({
           allowedHosts: settings.allowedHosts.filter((h) => h !== host),
@@ -278,6 +301,13 @@
   }
 
   function loadInitialState() {
+    ns.i18n.applyDom(document);
+    const badge = document.getElementById('badge-ver');
+    try {
+      const version = chrome.runtime.getManifest().version;
+      if (badge && version) badge.textContent = `v${version}`;
+    } catch (_) {}
+
     bindEvents();
     detectActiveTab();
 

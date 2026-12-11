@@ -1,0 +1,259 @@
+{
+  "extName": {
+    "message": "Fun Typing"
+  },
+  "extDescription": {
+    "message": "讓瀏覽器打字好玩又解壓：隨手速變化的愛心、輕震、連擊，以及可自訂的火山噴發。"
+  },
+  "popupTagline": {
+    "message": "好玩、解壓，支援所有語言"
+  },
+  "toggleGlobal": {
+    "message": "開啟或關閉效果"
+  },
+  "popupMax": {
+    "message": "最高"
+  },
+  "siteDetecting": {
+    "message": "正在檢查目前的分頁…"
+  },
+  "siteUnsupported": {
+    "message": "瀏覽器內建頁面，無法執行"
+  },
+  "siteUnavailable": {
+    "message": "無法使用"
+  },
+  "siteTuned": {
+    "message": "✨ 已適配 $site$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "sitePause": {
+    "message": "本站暫停"
+  },
+  "siteResume": {
+    "message": "本站恢復"
+  },
+  "siteAllow": {
+    "message": "加入白名單"
+  },
+  "siteDeny": {
+    "message": "移出白名單"
+  },
+  "sitePauseHint": {
+    "message": "在這個網站暫停效果"
+  },
+  "siteResumeHint": {
+    "message": "在這個網站恢復效果"
+  },
+  "siteAllowHint": {
+    "message": "把這個網站加入白名單"
+  },
+  "siteDenyHint": {
+    "message": "把這個網站移出白名單"
+  },
+  "removeHostTitle": {
+    "message": "移除 $host$",
+    "placeholders": {
+      "host": {
+        "content": "$1"
+      }
+    }
+  },
+  "particlesTitle": {
+    "message": "愛心粒子"
+  },
+  "themeHaruki": {
+    "message": "Haruki"
+  },
+  "themeRainbow": {
+    "message": "彩虹"
+  },
+  "particleCount": {
+    "message": "數量"
+  },
+  "particleSize": {
+    "message": "大小"
+  },
+  "shakeTitle": {
+    "message": "輸入框震動"
+  },
+  "shakeIntensity": {
+    "message": "強度"
+  },
+  "shakeTarget": {
+    "message": "震動目標"
+  },
+  "shakeSmart": {
+    "message": "輸入框"
+  },
+  "shakePage": {
+    "message": "整個頁面"
+  },
+  "comboTitle": {
+    "message": "連擊計數"
+  },
+  "comboPosition": {
+    "message": "位置"
+  },
+  "posTopRight": {
+    "message": "右上角"
+  },
+  "posBottomRight": {
+    "message": "右下角"
+  },
+  "posTopHint": {
+    "message": "螢幕右上角"
+  },
+  "posBottomHint": {
+    "message": "螢幕右下角"
+  },
+  "eruptionLabel": {
+    "message": "噴發"
+  },
+  "eruptionVolcano": {
+    "message": "🌋 火山"
+  },
+  "eruptionOff": {
+    "message": "關閉"
+  },
+  "triggerLabel": {
+    "message": "觸發"
+  },
+  "triggerEnter": {
+    "message": "Enter"
+  },
+  "triggerEnterHint": {
+    "message": "按 Enter 立刻噴發。輸入法確認和 Shift+Enter 換行不會觸發。"
+  },
+  "triggerMod": {
+    "message": "Ctrl/⌘+↵"
+  },
+  "triggerModHint": {
+    "message": "按 Ctrl 或 ⌘ + Enter 立刻噴發。"
+  },
+  "triggerAuto": {
+    "message": "自動"
+  },
+  "triggerAutoHint": {
+    "message": "沒有快捷鍵。停打約 3 秒後自動噴發。"
+  },
+  "imeLabel": {
+    "message": "輸入法"
+  },
+  "imeAll": {
+    "message": "即時"
+  },
+  "imeCommit": {
+    "message": "僅送出"
+  },
+  "imeAllHint": {
+    "message": "每次敲擊都觸發，包括注音等選字過程。"
+  },
+  "imeCommitHint": {
+    "message": "只在文字送出之後觸發。"
+  },
+  "soundLabel": {
+    "message": "打字音效"
+  },
+  "soundOff": {
+    "message": "關閉"
+  },
+  "soundMechanical": {
+    "message": "機械軸"
+  },
+  "soundSpark": {
+    "message": "電光"
+  },
+  "soundTypewriter": {
+    "message": "打字機"
+  },
+  "soundVolume": {
+    "message": "音量"
+  },
+  "scopeLabel": {
+    "message": "生效範圍"
+  },
+  "scopeAll": {
+    "message": "所有網站"
+  },
+  "scopeAllow": {
+    "message": "僅白名單"
+  },
+  "scopeAllHint": {
+    "message": "在所有網站執行，仍可單獨暫停目前的網站。"
+  },
+  "scopeAllowHint": {
+    "message": "只在下面列出的網域裡執行。"
+  },
+  "hostPlaceholder": {
+    "message": "網域，如 gemini.google.com"
+  },
+  "hostAdd": {
+    "message": "新增"
+  },
+  "previewLabel": {
+    "message": "試打，任何語言都可以"
+  },
+  "previewPlaceholder": {
+    "message": "在這裡打字，預覽粒子和震動…"
+  },
+  "hudCombo": {
+    "message": "連擊"
+  },
+  "hudErupting": {
+    "message": "噴發中"
+  },
+  "hudMax": {
+    "message": "最高 $count$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hudApsUnit": {
+    "message": "APS"
+  },
+  "hudEruptingStatus": {
+    "message": "噴發中"
+  },
+  "milestone10": {
+    "message": "漂亮！"
+  },
+  "milestone25": {
+    "message": "超棒！"
+  },
+  "milestone50": {
+    "message": "火力全開！"
+  },
+  "milestone75": {
+    "message": "燃起來了！"
+  },
+  "milestone100": {
+    "message": "勢不可擋！"
+  },
+  "milestone150": {
+    "message": "統治全場！"
+  },
+  "milestone200": {
+    "message": "如有神助！"
+  },
+  "milestone300": {
+    "message": "傳奇！"
+  },
+  "milestone500": {
+    "message": "超凡入聖！"
+  },
+  "milestoneStreak": {
+    "message": "$count$ 連擊！",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  }
+}

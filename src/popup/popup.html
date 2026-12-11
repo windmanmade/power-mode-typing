@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fun Typing</title>
+  <title data-i18n="extName">Fun Typing</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <div class="app">
     <header class="header">
       <div class="brand">
-        <img src="../../icons/icon48.png" alt="Fun Typing" class="brand-icon" />
+        <img src="../../icons/icon48.png" data-i18n-alt="extName" alt="Fun Typing" class="brand-icon" />
         <div class="brand-text">
           <div class="brand-title">
-            Fun Typing
-            <span class="badge-ver">v1.0.1</span>
+            <span data-i18n="extName">Fun Typing</span>
+            <span class="badge-ver" id="badge-ver">v1.1.0</span>
           </div>
-          <div class="brand-sub">让网页打字好玩又解压 · 全语言支持</div>
+          <div class="brand-sub" data-i18n="popupTagline">Fun, relaxed typing — any language</div>
         </div>
       </div>
-      <label class="switch" title="全局开关">
+      <label class="switch" data-i18n-title="toggleGlobal" title="Turn effects on or off">
         <input type="checkbox" id="toggle-enabled" />
         <span class="slider"></span>
       </label>
@@ -29,21 +29,20 @@
       <div class="site-info">
         <div class="site-host-row">
           <span class="status-dot" id="site-status-dot"></span>
-          <span class="site-host" id="site-host">正在检测当前标签页...</span>
+          <span class="site-host" id="site-host" data-i18n="siteDetecting">Checking this tab…</span>
         </div>
         <div class="site-meta">
           <span id="site-profile-badge" class="profile-badge hidden"></span>
-          <span class="best-badge">MAX <strong id="max-combo-value">0</strong></span>
+          <span class="best-badge"><span data-i18n="popupMax">MAX</span> <strong id="max-combo-value">0</strong></span>
         </div>
       </div>
-      <button type="button" class="btn-site" id="btn-toggle-site">当前站点</button>
+      <button type="button" class="btn-site" id="btn-toggle-site" data-i18n="sitePause">Pause site</button>
     </section>
 
     <main class="controls" id="controls-panel">
-      <!-- 粒子特效 -->
       <section class="card">
         <div class="card-head">
-          <span class="card-title">粒子爆炸特效</span>
+          <span class="card-title" data-i18n="particlesTitle">Heart particles</span>
           <label class="switch switch-sm">
             <input type="checkbox" id="toggle-particles" />
             <span class="slider"></span>
@@ -51,24 +50,23 @@
         </div>
 
         <div class="theme-grid" id="theme-grid">
-          <button type="button" class="theme-pill" data-theme="haruki">Haruki</button>
-          <button type="button" class="theme-pill" data-theme="rainbow">彩虹</button>
+          <button type="button" class="theme-pill" data-theme="haruki" data-i18n="themeHaruki">Haruki</button>
+          <button type="button" class="theme-pill" data-theme="rainbow" data-i18n="themeRainbow">Rainbow</button>
         </div>
 
         <div class="range-row">
-          <label for="range-particle-count">基准数量 <span class="val" id="val-particle-count">4</span></label>
+          <label for="range-particle-count"><span data-i18n="particleCount">Count</span> <span class="val" id="val-particle-count">4</span></label>
           <input type="range" id="range-particle-count" min="2" max="30" step="1" />
         </div>
         <div class="range-row">
-          <label for="range-particle-size">大小 <span class="val" id="val-particle-size">3.5</span></label>
+          <label for="range-particle-size"><span data-i18n="particleSize">Size</span> <span class="val" id="val-particle-size">3.5</span></label>
           <input type="range" id="range-particle-size" min="2" max="8" step="0.5" />
         </div>
       </section>
 
-      <!-- 震动 & Combo -->
       <section class="card">
         <div class="card-head">
-          <span class="card-title">输入框震动</span>
+          <span class="card-title" data-i18n="shakeTitle">Input shake</span>
           <label class="switch switch-sm">
             <input type="checkbox" id="toggle-shake" />
             <span class="slider"></span>
@@ -76,22 +74,22 @@
         </div>
 
         <div class="range-row">
-          <label for="range-shake-intensity">强度 <span class="val" id="val-shake-intensity">3</span></label>
+          <label for="range-shake-intensity"><span data-i18n="shakeIntensity">Intensity</span> <span class="val" id="val-shake-intensity">1</span></label>
           <input type="range" id="range-shake-intensity" min="1" max="12" step="1" />
         </div>
 
         <div class="field-row">
-          <span class="field-label">震动目标</span>
+          <span class="field-label" data-i18n="shakeTarget">Target</span>
           <div class="segmented" data-setting="shakeTarget">
-            <button type="button" data-value="smart">智能输入框</button>
-            <button type="button" data-value="page">整个页面</button>
+            <button type="button" data-value="smart" data-i18n="shakeSmart">Input box</button>
+            <button type="button" data-value="page" data-i18n="shakePage">Whole page</button>
           </div>
         </div>
 
         <div class="divider"></div>
 
         <div class="card-head">
-          <span class="card-title">Combo 连击计数</span>
+          <span class="card-title" data-i18n="comboTitle">Combo</span>
           <label class="switch switch-sm">
             <input type="checkbox" id="toggle-combo" />
             <span class="slider"></span>
@@ -99,65 +97,63 @@
         </div>
 
         <div class="field-row">
-          <span class="field-label">显示位置</span>
+          <span class="field-label" data-i18n="comboPosition">Position</span>
           <div class="segmented" data-setting="comboPosition">
-            <button type="button" data-value="top-right">右上角</button>
-            <button type="button" data-value="bottom-right">右下角</button>
+            <button type="button" data-value="top-right" data-i18n="posTopRight" data-i18n-title="posTopHint" title="Top-right corner">Top right</button>
+            <button type="button" data-value="bottom-right" data-i18n="posBottomRight" data-i18n-title="posBottomHint" title="Bottom-right corner">Bottom right</button>
           </div>
         </div>
 
         <div class="field-row">
-          <span class="field-label">结束喷发</span>
+          <span class="field-label" data-i18n="eruptionLabel">Eruption</span>
           <div class="segmented" data-setting="eruptionStyle">
-            <button type="button" data-value="volcano">🌋 火山</button>
-            <button type="button" data-value="off">关闭</button>
+            <button type="button" data-value="volcano" data-i18n="eruptionVolcano">🌋 Volcano</button>
+            <button type="button" data-value="off" data-i18n="eruptionOff">Off</button>
           </div>
         </div>
 
         <div class="field-row" id="eruption-trigger-row">
-          <span class="field-label">按键喷发</span>
+          <span class="field-label" data-i18n="triggerLabel">Trigger</span>
           <div class="segmented" data-setting="eruptionTrigger">
-            <button type="button" data-value="enter" title="敲击 Enter 立即结算并喷发">Enter</button>
-            <button type="button" data-value="mod_enter" title="敲击 Ctrl/Cmd + Enter 立即结算并喷发">Ctrl/⌘+↵</button>
-            <button type="button" data-value="none" title="键盘不触发，仅等待 Combo 倒计时结束喷发">不触发</button>
+            <button type="button" data-value="enter" data-i18n="triggerEnter" data-i18n-title="triggerEnterHint" title="Press Enter to erupt now. IME confirm and Shift+Enter are ignored.">Enter</button>
+            <button type="button" data-value="mod_enter" data-i18n="triggerMod" data-i18n-title="triggerModHint" title="Press Ctrl or ⌘ + Enter to erupt now.">Ctrl/⌘+↵</button>
+            <button type="button" data-value="none" data-i18n="triggerAuto" data-i18n-title="triggerAutoHint" title="No shortcut. Erupts after about 3 seconds without typing.">Auto</button>
           </div>
         </div>
       </section>
 
-      <!-- 语言输入法 & 音效 -->
       <section class="card">
         <div class="field-row">
-          <span class="field-label">输入法触发</span>
+          <span class="field-label" data-i18n="imeLabel">Typing</span>
           <div class="segmented" data-setting="imeMode">
-            <button type="button" data-value="all">全语言实时</button>
-            <button type="button" data-value="commit">仅上屏</button>
+            <button type="button" data-value="all" data-i18n="imeAll" data-i18n-title="imeAllHint" title="React to every keystroke, including IME preedit.">Every key</button>
+            <button type="button" data-value="commit" data-i18n="imeCommit" data-i18n-title="imeCommitHint" title="React only when composed text is committed.">On commit</button>
           </div>
         </div>
 
         <div class="divider"></div>
 
         <div class="field-row">
-          <span class="field-label">打字音效</span>
+          <span class="field-label" data-i18n="soundLabel">Sounds</span>
           <select id="select-sound-mode" class="select-box">
-            <option value="off">关闭</option>
-            <option value="mechanical">机械轴</option>
-            <option value="spark">电光音效</option>
-            <option value="typewriter">打字机</option>
+            <option value="off" data-i18n="soundOff">Off</option>
+            <option value="mechanical" data-i18n="soundMechanical">Mechanical</option>
+            <option value="spark" data-i18n="soundSpark">Spark</option>
+            <option value="typewriter" data-i18n="soundTypewriter">Typewriter</option>
           </select>
         </div>
         <div class="range-row" id="sound-volume-row">
-          <label for="range-sound-volume">音量 <span class="val" id="val-sound-volume">35%</span></label>
+          <label for="range-sound-volume"><span data-i18n="soundVolume">Volume</span> <span class="val" id="val-sound-volume">35%</span></label>
           <input type="range" id="range-sound-volume" min="5" max="100" step="5" />
         </div>
       </section>
 
-      <!-- 站点范围控制 -->
       <section class="card">
         <div class="field-row">
-          <span class="field-label">生效范围</span>
+          <span class="field-label" data-i18n="scopeLabel">Sites</span>
           <div class="segmented" data-setting="siteScope">
-            <button type="button" data-value="all">所有网站</button>
-            <button type="button" data-value="allowlist">仅白名单</button>
+            <button type="button" data-value="all" data-i18n="scopeAll" data-i18n-title="scopeAllHint" title="Run on every site. You can still pause the current one.">All sites</button>
+            <button type="button" data-value="allowlist" data-i18n="scopeAllow" data-i18n-title="scopeAllowHint" title="Run only on the domains you add below.">Allowlist</button>
           </div>
         </div>
 
@@ -168,32 +164,33 @@
               type="text"
               id="input-add-host"
               data-power-mode-ignore="true"
-              placeholder="输入域名，如 gemini.google.com"
+              data-i18n-placeholder="hostPlaceholder"
+              placeholder="Domain, e.g. gemini.google.com"
               autocomplete="off"
             />
-            <button type="submit" class="btn-add">添加</button>
+            <button type="submit" class="btn-add" data-i18n="hostAdd">Add</button>
           </form>
         </div>
       </section>
 
-      <!-- 即时试打预览框 -->
       <section class="card preview-card">
-        <div class="preview-label">即时试打（支持中/英/日/韩等所有语言）</div>
+        <div class="preview-label" data-i18n="previewLabel">Try it — any language</div>
         <fieldset class="input-area-fieldset preview-fieldset">
           <div
             id="popup-preview-input"
             class="preview-editable"
             contenteditable="true"
             spellcheck="false"
-            data-placeholder="在这里打字试一下粒子和震动..."
+            data-i18n-placeholder="previewPlaceholder"
+            data-placeholder="Type here to preview particles and shake…"
           ></div>
         </fieldset>
       </section>
     </main>
   </div>
 
-  <!-- Shared & live preview engine -->
   <script src="../shared/defaults.js"></script>
+  <script src="../shared/i18n.js"></script>
   <script src="../content/caret.js"></script>
   <script src="../content/particles.js"></script>
   <script src="../content/shake.js"></script>
